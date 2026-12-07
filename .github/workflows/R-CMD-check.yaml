@@ -29,17 +29,29 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
+      ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS: '1'
 
     steps:
       - uses: actions/checkout@v4
 
       - uses: r-lib/actions/setup-pandoc@v2
 
+      # ITKR, ANTsRCore and ANTsR aren't on CRAN; install their r-universe
+      # builds, which skips a ~1 h ITK/ANTs build wherever a binary exists
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: ${{ matrix.config.r }}
           http-user-agent: ${{ matrix.config.http-user-agent }}
           use-public-rspm: true
+          extra-repositories: https://antsx.r-universe.dev
+
+      # building ITKR from source (where r-universe has no binary for this
+      # R version, e.g. oldrel-1 on Linux) needs cmake
+      - name: Install system dependencies - LINUX
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:

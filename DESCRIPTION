@@ -31,8 +31,9 @@ Imports:
 BugReports: https://github.com/muschellij2/extrantsr/issues
 RoxygenNote: 7.3.1
 Remotes: muschellij2/neurobase, muschellij2/fslr, bjw34032/oro.nifti,
-        muschellij2/kirby21.t1, ANTsX/ANTsR, 
+        muschellij2/kirby21.t1,
         muschellij2/stapler
+Additional_repositories: https://antsx.r-universe.dev
 SystemRequirements: FSL
 Suggests: 
     knitr,
