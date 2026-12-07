@@ -12,7 +12,12 @@ read_transformlist(transformlist, useOro = TRUE)
 \item{useOro}{Use \code{oro.nifti} (if \code{TRUE}) or ANTs}
 }
 \value{
-List of transforms
+List of transforms: affine \code{.mat} files as
+the list from \code{\link[R.matlab]{readMat}}, images as \code{nifti}
+(or \code{antsImage}), and ITK text (\code{.txt}) and \code{.h5} files (e.g. \code{Composite.h5}
+from \code{writeCompositeTransform = TRUE}) as \code{antsrTransform}.
+The result can be passed back as a transform chain to
+\code{\link{ants_apply_transforms}}.
 }
 \description{
 Transform a transformlist from ANTsR into an object in R

@@ -6,9 +6,8 @@
 \alias{apply_multi_reg}
 \alias{apply_multi_reg,list,list-method}
 \alias{apply_multi_reg,character,list-method}
-\alias{apply_multi_reg,antsImage,character-method}
-\alias{apply_multi_reg,nifti,character-method}
-\alias{apply_multi_reg,list,character-method}
+\alias{apply_multi_reg,antsImage,ANY-method}
+\alias{apply_multi_reg,nifti,ANY-method}
 \title{Check if antsImage or read in}
 \usage{
 apply_multi_reg(infiles, transformlist, fixed, ...)
@@ -17,15 +16,20 @@ apply_multi_reg(infiles, transformlist, fixed, ...)
 
 \S4method{apply_multi_reg}{character,list}(infiles, transformlist, fixed, ...)
 
-\S4method{apply_multi_reg}{antsImage,character}(infiles, transformlist, fixed, ...)
+\S4method{apply_multi_reg}{antsImage,ANY}(infiles, transformlist, fixed, ...)
 
-\S4method{apply_multi_reg}{nifti,character}(infiles, transformlist, fixed, ...)
+\S4method{apply_multi_reg}{nifti,ANY}(infiles, transformlist, fixed, ...)
 }
 \arguments{
 \item{infiles}{Input image files}
 
-\item{transformlist}{list or character vector of transforms generated 
-by antsRegistration where each transform is a filename.}
+\item{transformlist}{For a list or character vector of \code{infiles},
+a list with one transform chain per image (same length as
+\code{infiles}).  For a single \code{antsImage} or \code{nifti},
+one transform chain.  A chain is anything
+\code{\link{ants_apply_transforms}} takes: a character vector of
+filenames, an \code{antsrTransform}, a displacement-field image, or a
+list mixing these.}
 
 \item{fixed}{fixed image defining domain into which the infiles image 
 is transformed}

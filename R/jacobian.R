@@ -1,3 +1,51 @@
+# The displacement field whose Jacobian is computed.
+# createJacobianDeterminantImage() takes one displacement field (file or
+# antsImage).  From a registration chain (e.g. c(Warp, GenericAffine)) the
+# warp is used, as before, rather than failing on a chain of 2.
+.jacobian_field = function(fixed, transformlist) {
+  if (.is_transform_bundle(transformlist)) {
+    stop("transformlist holds several transforms (",
+         paste(names(transformlist), collapse = ", "),
+         "); select the one to use, e.g. fit$forwardTransform")
+  }
+  if (is.list(transformlist) && !is.nifti(transformlist) &&
+      length(transformlist) == 1) {
+    transformlist = transformlist[[1]]
+  }
+  if (is.nifti(transformlist) || is.antsImage(transformlist)) {
+    return(checkimg(transformlist))
+  }
+  if (inherits(transformlist, "antsrTransform")) {
+    if (!identical(transformlist@type, "DisplacementFieldTransform")) {
+      stop("Jacobian needs a displacement field; got a ",
+           transformlist@type)
+    }
+    return(compose_transform_to_file(fixed, fixed,
+                                     transformlist = list(transformlist)))
+  }
+  if (is.list(transformlist) &&
+      all(vapply(transformlist, is.character, logical(1)))) {
+    transformlist = unlist(transformlist)
+  }
+  if (!is.character(transformlist)) {
+    stop("transformlist must be a displacement field (filename, image or ",
+         "DisplacementFieldTransform) or a chain of transform filenames")
+  }
+  is_field = grepl("\\.(nii|nii\\.gz|nrrd|nhdr|mha|mhd)$", transformlist,
+                   ignore.case = TRUE)
+  if (sum(is_field) == 1) {
+    return(transformlist[is_field])
+  }
+  if (sum(is_field) == 0) {
+    stop("No displacement field image in transformlist (",
+         paste(basename(transformlist), collapse = ", "), "); ",
+         "a composite (.h5) or affine transform has no separate warp. ",
+         "Register without writeCompositeTransform, or pass the warp")
+  }
+  stop("transformlist has ", sum(is_field), " displacement fields; ",
+       "pass the one to use")
+}
+
 .get_transforms = function(
   fixed, 
   transformlist = NULL, 
@@ -18,7 +66,7 @@
         warning("May not have any warp transformations")
       }
     }
-    transformlist = checkimg(transformlist)
+    transformlist = .jacobian_field(fixed, transformlist)
   }
   
   if (!is.null(moving)) {
@@ -31,8 +79,7 @@
       interpolator = interpolator, retimg = FALSE, correct = FALSE,
       skull_strip = FALSE, remove.warp = FALSE,
       ...)
-    transformlist = reg$fwdtransforms[1]
-    transformlist = checkimg(transformlist)
+    transformlist = .jacobian_field(fixed, reg$fwdtransforms)
   }  
   L = list(fixed = fixed, 
            transformlist = transformlist)
@@ -72,8 +119,14 @@
 #'
 #' @param fixed Fixed image in a registration
 #' @param transformlist List of transformation of moving image to
-#' fixed image.  Only one of \code{transformlist} or \code{moving} 
-#' should be specified.
+#' fixed image.  Only one of \code{transformlist} or \code{moving}
+#' should be specified.  The Jacobian is computed from its displacement
+#' field: a chain such as \code{$fwdtransforms} of
+#' \code{\link{antsRegistration}} uses its warp (\code{Warp.nii.gz}); a
+#' single field may be a filename, an \code{antsImage}/\code{nifti}, or a
+#' \code{DisplacementFieldTransform} \code{antsrTransform}.  Composite
+#' (\code{.h5}) and affine-only transforms have no separate warp and give
+#' an error.
 #' @param moving Image to transform into \code{fixed} space, if not 
 #' done previously. Only one of \code{transformlist} or \code{moving} 
 #' should be specified.

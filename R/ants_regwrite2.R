@@ -160,19 +160,7 @@ registration <- function(
     if (is.antsImage(filename)) {
       filename = checkimg(filename)
     }
-    ext = get.imgext()
-    bet_file = tempfile()
-    x = fslbet(
-      infile = filename,
-      outfile = bet_file,
-      opts = bet.opts,
-      betcmd = betcmd,
-      retimg = FALSE
-    )
-    bet_file = paste0(tempfile(), ext)
-    bet_maskfile = paste0(tempfile(), "_Mask", ext)
-    # bet = antsImageRead(bet_file, 3)
-    bet_mask = antsImageRead(bet_maskfile, 3)
+    bet_mask = .bet_mask(filename, bet.opts = bet.opts, betcmd = betcmd)
   }
   
   t1N3 <- antsImageClone(t1)
@@ -217,10 +205,11 @@ registration <- function(
   }
   
   if (skull_strip) {
-    t1N3 = maskImage(t1N3, bet_mask)
+    t1N3 = .mask_on_grid(t1N3, bet_mask)
     if (have.other) {
-      N3.oimgs = lapply(N3.oimgs, maskImage,
-                        img.mask = bet_mask)
+      # other.files need not be on the grid of filename
+      N3.oimgs = lapply(N3.oimgs, .mask_on_grid,
+                        mask = bet_mask)
     }
     rm(list = "bet_mask")
     gc()
@@ -242,12 +231,15 @@ registration <- function(
   if (verbose) {
     message("# Running Registration of file to template\n")
   }
-  out_trans = c(Affine = "0GenericAffine.mat", 
-                fwd = "1Warp.nii.gz", inv = "1InverseWarp.nii.gz")
-  n_trans = names(out_trans)
-  out_trans = paste0(
-    outprefix, out_trans)
-  names(out_trans) = n_trans
+  # transforms this registration writes, for reusing them
+  # (force_registration = FALSE); these depend on typeofTransform and on
+  # writeCompositeTransform (Composite.h5 / InverseComposite.h5)
+  composite = isTRUE(list(...)$writeCompositeTransform)
+  cached = transformlist_from_outprefix(
+    outprefix = outprefix,
+    typeofTransform = typeofTransform,
+    composite = composite)
+  out_trans = unique(c(cached$fwdtransforms, cached$invtransforms))
   
   if ( !all(file.exists(out_trans)) || force_registration) {
     antsRegOut.nonlin <- antsRegistration(
@@ -258,10 +250,7 @@ registration <- function(
       verbose = verbose,
       ...)
   } else {
-    antsRegOut.nonlin = list(
-      fwdtransforms = unname(out_trans[c("fwd", "Affine")]),
-      invtransforms = unname(out_trans[c("Affine", "inv")])
-    )
+    antsRegOut.nonlin = cached
   }
   ######################################################
   # added this to try to wrap up the gc()
@@ -273,11 +262,11 @@ registration <- function(
   }
   # fixing multi-naming convention problem
   fwd = antsRegOut.nonlin$fwdtransforms
-  fwd = fwd[grepl("Generic|Warp", fwd)]
+  fwd = fwd[grepl(.reg_transform_regex, fwd)]
   antsRegOut.nonlin$fwdtransforms = fwd
   
   inv = antsRegOut.nonlin$invtransforms
-  inv = inv[grepl("Generic|Warp", inv)]  
+  inv = inv[grepl(.reg_transform_regex, inv)]
   antsRegOut.nonlin$invtransforms = inv
   
   
@@ -286,10 +275,12 @@ registration <- function(
     print(antsRegOut.nonlin)
   }
   
-  if (!all(file.exists(antsRegOut.nonlin$fwdtransforms))) {
+  if (length(antsRegOut.nonlin$fwdtransforms) == 0 ||
+      !all(file.exists(antsRegOut.nonlin$fwdtransforms))) {
     stop("ANTs Registration did not complete, transforms do not exist!")
   }
-  if (!all(file.exists(antsRegOut.nonlin$invtransforms))) {
+  if (length(antsRegOut.nonlin$invtransforms) == 0 ||
+      !all(file.exists(antsRegOut.nonlin$invtransforms))) {
     stop("ANTs Registration did not complete, inverse transforms do not exist!")
   }
   
@@ -304,6 +295,7 @@ registration <- function(
     fixed = template,
     moving = t1N3,
     transformlist = antsRegOut.nonlin$fwdtransforms,
+    whichtoinvert = .reg_whichtoinvert(antsRegOut.nonlin$fwdtransforms),
     interpolator = interpolator,
     verbose = verbose
   )
@@ -332,6 +324,9 @@ registration <- function(
         fixed = t1N3,
         moving = atlas,
         transformlist = transformlist,
+        # invert the affine of the inverse chain: needed for a linear-only
+        # registration, whose invtransforms is the forward .mat alone
+        whichtoinvert = .reg_whichtoinvert(transformlist, inverse = TRUE),
         interpolator = invert_interpolator,
         verbose = verbose
       )
@@ -354,6 +349,7 @@ registration <- function(
           fixed = template,
           moving = x,
           transformlist = antsRegOut.nonlin$fwdtransforms,
+          whichtoinvert = .reg_whichtoinvert(antsRegOut.nonlin$fwdtransforms),
           interpolator = other_interpolator,
           verbose = verbose
         )
@@ -364,6 +360,9 @@ registration <- function(
           fixed = template,
           moving = x,
           transformlist = c(antsRegOut.nonlin$fwdtransforms, y),
+          # other.init is applied forward, whatever its file type
+          whichtoinvert = .reg_whichtoinvert(
+            c(antsRegOut.nonlin$fwdtransforms, y)),
           interpolator = other_interpolator,
           verbose = verbose
         )
@@ -402,7 +401,8 @@ registration <- function(
       message("# Removing Warping images\n")
     }
     files = unlist(antsRegOut.nonlin[c("fwdtransforms", "invtransforms")])
-    files = grep("Warp", files, value = TRUE)
+    # composites hold the warp too
+    files = grep("Warp|Composite\\.h5$", files, value = TRUE)
     if (length(files) > 0) {
       file.remove(files)
     }

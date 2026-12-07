@@ -3,7 +3,12 @@
 #' 
 #' @param transformlist Character vector of transform list
 #' @param useOro Use \code{oro.nifti} (if \code{TRUE}) or ANTs
-#' @return List of transforms
+#' @return List of transforms: affine \code{.mat} files as
+#' the list from \code{\link[R.matlab]{readMat}}, images as \code{nifti}
+#' (or \code{antsImage}), and ITK text (\code{.txt}) and \code{.h5} files (e.g. \code{Composite.h5}
+#' from \code{writeCompositeTransform = TRUE}) as \code{antsrTransform}.
+#' The result can be passed back as a transform chain to
+#' \code{\link{ants_apply_transforms}}.
 #' @export
 #' @importFrom R.matlab readMat
 read_transformlist = function(transformlist, 
@@ -17,11 +22,19 @@ read_transformlist = function(transformlist,
   type[ endings %in% 
           c("mat", ".mat",
             "txt", ".txt")] = "matrix"
+  type[ endings %in% c("h5", "hdf5")] = "h5"
   stopifnot( !any(is.na(type)))
   
   trans = mapply(function(xx, tt) {
     if (tt %in% "matrix") {
+      if (grepl("[.]txt$", xx)) {
+        # ITK text transform: not a MATLAB file
+        return(ANTsR::readAntsrTransform(xx))
+      }
       return(R.matlab::readMat(xx))
+    }
+    if (tt %in% "h5") {
+      return(ANTsR::readAntsrTransform(xx))
     }
     if (tt %in% "image") {
       if (useOro) {
@@ -38,33 +51,54 @@ read_transformlist = function(transformlist,
 }
 
 
-#' @title Read Transform List from ANTsR
-#' @description Transform a transformlist from ANTsR into an object in R
+#' @title Write Transform List for ANTsR
+#' @description Write a list of transforms (e.g. from
+#' \code{\link{read_transformlist}}) to temporary files
 #' 
-#' @param transformlist List of transform elements
+#' @param transformlist List of transform elements: affines from
+#' \code{\link{read_transformlist}}, images, or \code{antsrTransform}s
 #'
-#' @return List of transforms
+#' @return Character vector of filenames
 #' @export
 #' @importFrom R.matlab writeMat
 #' @importFrom oro.nifti pixdim<-
 write_transformlist = function(transformlist){
-  classes = sapply(transformlist, class)
+  if (inherits(transformlist, "antsrTransform") || 
+      is.antsImage(transformlist) ||
+      .is_readmat_affine(transformlist)) {
+    transformlist = list(transformlist)
+  }
   type = rep(NA, length = length(transformlist))
-  type[ classes %in% c("nifti", "niftiExtension", 
-                       "antsImage")] = "image"
-  type[ classes %in% c("list")] = "matrix"
+  for (i in seq_along(transformlist)) {
+    xx = transformlist[[i]]
+    if (is.nifti(xx) || is.antsImage(xx) || 
+        inherits(xx, "niftiExtension")) {
+      type[i] = "image"
+    } else if (inherits(xx, "antsrTransform")) {
+      type[i] = "antsrTransform"
+    } else if (.is_readmat_affine(xx)) {
+      type[i] = "matrix"
+    }
+  }
   stopifnot( !any(is.na(type)))
   
   trans = mapply(function(xx, tt){
+    if (tt %in% "antsrTransform") {
+      ext = if (xx@type %in% .linear_transform_types) ".mat" else ".h5"
+      fname = tempfile(fileext = ext)
+      ANTsR::writeAntsrTransform(xx, fname)
+    }
     if (tt %in% "matrix") {
       fname = tempfile(fileext = ".txt")
-      nn = names(xx)
-      stopifnot(all(nn %in% c("AffineTransform.float.3.3", "fixed")))
+      pname = grep("^(Affine|MatrixOffset)Transform[._](float|double)[._]",
+                   names(xx), value = TRUE)[1]
+      # e.g. AffineTransform.float.3.3 -> AffineTransform_float_3_3
+      tname = gsub("[.]", "_", pname)
       
       hdr = c("#Insight Transform File V1.0", "#Transform 0", 
-              "Transform: AffineTransform_double_3_3")
+              paste0("Transform: ", tname))
       fmt = "%17.17f"
-      params = paste0(sprintf(fmt, xx$AffineTransform.float.3.3), 
+      params = paste0(sprintf(fmt, xx[[pname]]), 
                       collapse = " ")
       hdr = c(hdr, paste0("Parameters: ", params))
       fixed = paste0(sprintf(fmt, xx$fixed), 
