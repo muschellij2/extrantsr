@@ -165,3 +165,13 @@ test_that("ANTs failures are R errors", {
                "does not exist")
   expect_error(compose_transform_to_file(fixed, moving, bad))
 })
+
+test_that("image_similarity works with and without masks", {
+  v = image_similarity(fixed, moving, type = "MeanSquares")
+  expect_true(is.numeric(v) && length(v) == 1 && is.finite(v))
+  expect_equal(image_similarity(fixed, fixed, type = "MeanSquares"), 0)
+  mask = ANTsR::getMask(fixed)
+  vm = image_similarity(fixed, moving, image1_mask = mask, image2_mask = mask,
+                        type = "MeanSquares")
+  expect_true(is.finite(vm))
+})
