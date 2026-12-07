@@ -7,7 +7,8 @@
 transformlist_from_outprefix(
   outprefix,
   typeofTransform = "SyN",
-  only_exists = FALSE
+  only_exists = FALSE,
+  composite = FALSE
 )
 }
 \arguments{
@@ -17,6 +18,10 @@ what would be the filenames of the transforms}
 \item{typeofTransform}{transformation to be used in registration}
 
 \item{only_exists}{if \code{TRUE}, only those that exists will be returned.}
+
+\item{composite}{if \code{TRUE}, the registration was run with
+\code{writeCompositeTransform = TRUE}, so the transforms are
+\code{Composite.h5} and \code{InverseComposite.h5}.}
 }
 \value{
 A list of character vectors
@@ -31,4 +36,5 @@ transformlist_from_outprefix(outprefix, typeofTransform = "Rigid")
 res = transformlist_from_outprefix(outprefix, typeofTransform = "Rigid",
 only_exists = TRUE)
 stopifnot(is.null(res))
+transformlist_from_outprefix(outprefix, composite = TRUE)
 }

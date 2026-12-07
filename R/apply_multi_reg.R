@@ -5,8 +5,13 @@
 #' @description Simple check to see if input is character, list, \code{nifti},
 #' or class \code{antsImage}
 #' @param infiles Input image files
-#' @param transformlist list or character vector of transforms generated 
-#' by antsRegistration where each transform is a filename. 
+#' @param transformlist For a list or character vector of \code{infiles},
+#' a list with one transform chain per image (same length as
+#' \code{infiles}).  For a single \code{antsImage} or \code{nifti},
+#' one transform chain.  A chain is anything
+#' \code{\link{ants_apply_transforms}} takes: a character vector of
+#' filenames, an \code{antsrTransform}, a displacement-field image, or a
+#' list mixing these.
 #' @param fixed fixed image defining domain into which the infiles image 
 #' is transformed
 #' @param ... Arguments passed to \code{\link{antsApplyTransforms}}
@@ -78,10 +83,10 @@ setMethod("apply_multi_reg",
 
 
 #' @rdname apply_multi_reg-methods
-#' @aliases apply_multi_reg,antsImage,character-method
+#' @aliases apply_multi_reg,antsImage,ANY-method
 #' @export
 setMethod("apply_multi_reg", 
-          signature("antsImage", "character"), 
+          signature("antsImage", "ANY"), 
           function(
             infiles,
             transformlist,
@@ -98,10 +103,10 @@ setMethod("apply_multi_reg",
           })
 
 #' @rdname apply_multi_reg-methods
-#' @aliases apply_multi_reg,list,character-method
+#' @aliases apply_multi_reg,nifti,ANY-method
 #' @export
 setMethod("apply_multi_reg", 
-          signature("nifti", "character"), 
+          signature("nifti", "ANY"), 
           function(
             infiles,
             transformlist,

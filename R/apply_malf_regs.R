@@ -62,13 +62,18 @@ apply_malf_regs <- function(
     } else {
       transforms = reg$invtransforms
     }
-    out = ants_apply_transforms(
-      fixed = infile, 
-      moving = struct, 
-      transformlist = transforms,
-      interpolator = interp, 
-      verbose = verbose,
-      ...)
+    args = list(...)
+    if (is.null(args$whichtoinvert)) {
+      # invtransforms come from antsRegistration(): invert their affine
+      # (a linear-only registration has only the forward .mat)
+      args$whichtoinvert = .reg_whichtoinvert(transforms, inverse = inverted)
+    }
+    args$fixed = infile
+    args$moving = struct
+    args$transformlist = transforms
+    args$interpolator = interp
+    args$verbose = verbose
+    out = do.call(ants_apply_transforms, args = args)
     
     all_out[[ireg]] = out
     if (!is.null(outfiles)) {

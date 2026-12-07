@@ -116,16 +116,7 @@ ants_regwrite <- function(filename, # filename of T1 image
     if (verbose){
       message("# Skull Stripping\n")
     }
-    ext = get.imgext()
-    bet_file = tempfile()
-    x = fslbet(infile = filename, 
-               outfile = bet_file, 
-               opts = bet.opts, 
-               betcmd = betcmd, retimg = FALSE)
-    bet_file = paste0(tempfile(), ext)
-    bet_maskfile = paste0(tempfile(), "_Mask", ext)
-    # bet = antsImageRead(bet_file, 3)
-    bet_mask = antsImageRead(bet_maskfile, 3)
+    bet_mask = .bet_mask(filename, bet.opts = bet.opts, betcmd = betcmd)
   }
   
   t1N3 <- antsImageClone(t1)
@@ -162,10 +153,10 @@ ants_regwrite <- function(filename, # filename of T1 image
   }
   
   if (skull_strip){
-    t1N3 = maskImage(t1N3, bet_mask)
+    t1N3 = .mask_on_grid(t1N3, bet_mask)
     if (have.other) {
-      N3.oimgs = lapply(N3.oimgs, maskImage,
-                        img.mask = bet_mask)
+      N3.oimgs = lapply(N3.oimgs, .mask_on_grid,
+                        mask = bet_mask)
     }
     rm(list = "bet_mask"); gc(); gc();
   }
@@ -240,6 +231,8 @@ ants_regwrite <- function(filename, # filename of T1 image
       tmp_img = antsApplyTransforms(fixed = t1N3, 
                                     moving = atlas,
                                     transformlist = transformlist,
+                                    whichtoinvert = .reg_whichtoinvert(
+                                      transformlist, inverse = TRUE),
                                     interpolator = "NearestNeighbor")
       antsImageWrite(tmp_img, output)
       rm(list = c("tmp_img", "atlas")); gc(); gc();

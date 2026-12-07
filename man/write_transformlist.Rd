@@ -2,16 +2,18 @@
 % Please edit documentation in R/read_transformlist.R
 \name{write_transformlist}
 \alias{write_transformlist}
-\title{Read Transform List from ANTsR}
+\title{Write Transform List for ANTsR}
 \usage{
 write_transformlist(transformlist)
 }
 \arguments{
-\item{transformlist}{List of transform elements}
+\item{transformlist}{List of transform elements: affines from
+\code{\link{read_transformlist}}, images, or \code{antsrTransform}s}
 }
 \value{
-List of transforms
+Character vector of filenames
 }
 \description{
-Transform a transformlist from ANTsR into an object in R
+Write a list of transforms (e.g. from
+\code{\link{read_transformlist}}) to temporary files
 }

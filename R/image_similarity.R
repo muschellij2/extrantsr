@@ -46,20 +46,16 @@ image_similarity = function(
 ) {
   fixed = check_ants(image1)
   moving = check_ants(image2)
+  # pass masks only when given: ANTsR's default for no mask changed from NA
+  # to NULL, and ANTsR >= 0.6.8 errors on an NA mask
+  args = list(fixed = fixed, moving = moving, ...)
   if (!is.null(image1_mask)) {
-    fixed.mask = check_ants(image1_mask)
-  } else {
-    fixed.mask = NA
+    args$fixed.mask = check_ants(image1_mask)
   }
   if (!is.null(image2_mask)) {
-    moving.mask = check_ants(image2_mask)
-  } else {
-    moving.mask = NA
+    args$moving.mask = check_ants(image2_mask)
   }
 
-  res = imageSimilarity(
-    fixed = fixed, moving = moving,
-    fixed.mask = fixed.mask, moving.mask = moving.mask,
-    ...)
+  res = do.call(imageSimilarity, args)
   return(res)
 }

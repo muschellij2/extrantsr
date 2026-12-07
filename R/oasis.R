@@ -150,10 +150,11 @@ oasis <- function(
   
   #### Mask the files by brain
   if (skull_strip){
-    t1N3_bet = maskImage(t1N3, bet_mask)
+    t1N3_bet = .mask_on_grid(t1N3, bet_mask)
     if (have.other) {
       for (i in seq(lother)){
-        N3.oimgs[[i]] = maskImage(N3.oimgs[[i]], bet_mask) 
+        # other.files need not be on the grid of the T1
+        N3.oimgs[[i]] = .mask_on_grid(N3.oimgs[[i]], bet_mask)
       }
     }
   }

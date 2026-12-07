@@ -81,27 +81,28 @@ malf_registration <- function(
     #########################################    
     reg = transformlist_from_outprefix(
       outprefix = i_outprefix,
-      typeofTransform = typeofTransform)
-    if (all(file.exists(reg$fwdtransforms)) && !rerun_registration) {
+      typeofTransform = typeofTransform,
+      composite = isTRUE(list(...)$writeCompositeTransform))
+    # inverted: the registration was infile -> template, so its inverse
+    # transforms bring the template structure into infile space
+    use_trans = if (inverted) reg$invtransforms else reg$fwdtransforms
+    if (all(file.exists(use_trans)) && !rerun_registration) {
       args = list(
-        typeofTransform = typeofTransform,
         # interpolator is not used
         # interpolator is only for the 
         interpolator = interpolator,
-        transformlist = reg$fwdtransforms,
+        transformlist = use_trans,
+        whichtoinvert = .reg_whichtoinvert(use_trans, inverse = inverted),
         ret_ants = TRUE)
-      if (!inverted) {
-        args$moving = tstruct
-        args$fixed = infile
-      } else {
-        args$fixed = tstruct
-        args$moving = infile
-      }
+      # the structure is brought into infile space in both cases, as
+      # registration() does with other.files / invert.file
+      args$moving = tstruct
+      args$fixed = infile
       img = do.call(ants_apply_transforms, args = args)
       write_nifti(img, filename = ofile)
       reg$outfile = ofile
       reg$interpolator = args$interpolator
-      reg$typeofTransform = args$typeofTransform
+      reg$typeofTransform = typeofTransform
       reg$retimg = FALSE
       reg$other_interpolator = interpolator
       reg$invert_interpolator = interpolator

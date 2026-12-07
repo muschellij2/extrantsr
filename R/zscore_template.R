@@ -64,17 +64,20 @@ zscore_template <- function(img,
     return(z.img)
   }
   
-  inv.trans = c(
-    paste0(outprefix, "0GenericAffine.mat"),
-    paste0(outprefix, "1InverseWarp.nii.gz")
-  )
-  
+  # inverse chain for this typeofTransform (no InverseWarp for linear ones)
+  inv.trans = transformlist_from_outprefix(
+    outprefix = outprefix,
+    typeofTransform = typeofTransform,
+    composite = isTRUE(list(...)$writeCompositeTransform))$invtransforms
+
   ants.ss = check_ants(img)
   ants.z = oro2ants(z.img)
-  
-  zout = antsApplyTransforms(fixed = ants.ss, 
-                             moving = ants.z, 
-                             transformlist = inv.trans)
+
+  zout = antsApplyTransforms(fixed = ants.ss,
+                             moving = ants.z,
+                             transformlist = inv.trans,
+                             whichtoinvert = .reg_whichtoinvert(
+                               inv.trans, inverse = TRUE))
   rm(list = c("ants.ss", "ants.z")); gc(); gc();
   
   
