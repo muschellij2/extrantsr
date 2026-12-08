@@ -12,7 +12,7 @@ transformlist_from_outprefix(
 )
 }
 \arguments{
-\item{outprefix}{If you used this in \code{\link{antsRegistration}}, then
+\item{outprefix}{If you used this in \code{\link[ANTsR]{antsRegistration}}, then
 what would be the filenames of the transforms}
 
 \item{typeofTransform}{transformation to be used in registration}

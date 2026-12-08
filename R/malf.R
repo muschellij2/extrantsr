@@ -14,7 +14,7 @@
 #' @param outfiles Output filenames for  \code{template.structs} in 
 #' \code{infile} space
 #' @param outfile Fused output filename
-#' @param retimg Return Image to user using \code{\link{readnii}}
+#' @param retimg Return Image to user using \code{\link[neurobase]{readnii}}
 #' @param func function to combine labels.  See \code{\link{stat_img}}.
 #' @param ties.method If \code{func = "mode"}, then this is passed to 
 #' \code{\link{stat_img}}. 
@@ -23,9 +23,9 @@
 #' @param outprefix passed to \code{\link{registration}} if 
 #' \code{keep_regs = TRUE}
 #' @param typeofTransform type of transformed used, passed to 
-#' \code{\link{antsRegistration}}  
+#' \code{\link[ANTsR]{antsRegistration}}  
 #' @param interpolator interpolation done for 
-#' \code{\link{antsApplyTransforms}} 
+#' \code{\link[ANTsR]{antsApplyTransforms}} 
 #' @param verbose Print diagnostic output
 #' @param ... Arguments to be passed to \code{\link{malf_registration}}, which
 #' really are options for \code{\link{registration}} 

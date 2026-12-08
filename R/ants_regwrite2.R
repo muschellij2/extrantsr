@@ -15,27 +15,27 @@
 #' extension
 #' @param template.file Filename of image to warp to
 #' @param interpolator interpolation done for
-#' \code{\link{antsApplyTransforms}}
+#' \code{\link[ANTsR]{antsApplyTransforms}}
 #' @param other.files Filenames of other iamges to be
 #' transformed with the T1
 #' @param other.outfiles Output filenames of \code{other.files} to
 #' be written
 #' @param other_interpolator interpolation done for
-#' \code{\link{antsApplyTransforms}} for \code{other.files}
+#' \code{\link[ANTsR]{antsApplyTransforms}} for \code{other.files}
 #' @param other.init Initial transformation lists (same length as \code{other.files})
 #' to use in before the estimated transformation for one interpolation
 #' @param invert.native.fname filename of output native file, must have
 #' same length as \code{invert.file} or be \code{NULL}.
 #' @param invert.file Filename of image to invert to native space
 #' @param invert_interpolator interpolation done for
-#' \code{\link{antsApplyTransforms}} for \code{invert.file} 
+#' \code{\link[ANTsR]{antsApplyTransforms}} for \code{invert.file} 
 #' @param typeofTransform type of transformed used, passed to
-#' \code{\link{antsRegistration}}
+#' \code{\link[ANTsR]{antsRegistration}}
 #' @param remove.warp (logical) Should warping images be deleted?
 #' @param outprefix Character path of where the warp files should be stored.
 #' Required if \code{remove.warp = FALSE}
-#' @param bet.opts Options passed to \code{\link{fslbet}}
-#' @param betcmd BET command used, passed to \code{\link{fslbet}}
+#' @param bet.opts Options passed to \code{\link[fslr]{fslbet}}
+#' @param betcmd BET command used, passed to \code{\link[fslr]{fslbet}}
 #' @param copy_origin Copy image origin from t1, using \code{\link{antsCopyOrigin}}
 #' @param verbose Print diagnostic messages
 #' @param force_registration If \code{TRUE}, then registration will 
@@ -49,7 +49,7 @@
 #' \code{Sys.setenv(ANTS_RANDOM_SEED = seed)} before
 #' running to attempt a more reproducible result.   If \code{NULL}, will not set anything, 
 #' but \code{reproducible} must be \code{FALSE}.  
-#' @param ... arguments to \code{\link{antsRegistration}}
+#' @param ... arguments to \code{\link[ANTsR]{antsRegistration}}
 #'
 #' @export
 #' @return List of the output filenames and transformations

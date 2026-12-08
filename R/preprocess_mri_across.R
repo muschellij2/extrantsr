@@ -14,8 +14,8 @@
 #' @param correct Perform bias field correction
 #' @param correction (character) N3 or N4 correction? 
 #' @param skull_strip do Skull stripping with FSL BET
-#' @param bet.opts Options to pass to \code{\link{fslbet}}
-#' @param betcmd Command to pass to \code{\link{fslbet}}
+#' @param bet.opts Options to pass to \code{\link[fslr]{fslbet}}
+#' @param betcmd Command to pass to \code{\link[fslr]{fslbet}}
 #' @param within.transform Transformation for within-visit registration
 #' @param within.interpolator Interpolator for within-visit registration
 #' @param across.transform Transformation for across-visit registration

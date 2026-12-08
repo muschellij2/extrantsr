@@ -8,7 +8,7 @@
 #' values 
 #' @name emptyImageDimensionsMask
 #' @param img nifti object
-#' @param ... Arguments to be passed to \code{\link{getEmptyImageDimensions}}.
+#' @param ... Arguments to be passed to \code{\link[neurobase]{getEmptyImageDimensions}}.
 #' @param reorient Should image be reoriented if a filename?
 #' 
 #' @return Object of class \code{nifti}, with binary values
@@ -16,7 +16,7 @@
 #' @note \code{empty_dim_mask} is a shorthand for \code{emptyImageDimensionsMask}
 #' with all the same arguments.
 #' 
-#' @seealso \code{\link{getEmptyImageDimensions}}  
+#' @seealso \code{\link[neurobase]{getEmptyImageDimensions}}  
 #' @export
 #' @importFrom neurobase emptyImageDimensionsMask
 setMethod("emptyImageDimensionsMask", "antsImage", 

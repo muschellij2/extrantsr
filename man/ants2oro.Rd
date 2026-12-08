@@ -18,24 +18,24 @@ ants2oro(
 \arguments{
 \item{img}{Object of class antsImage}
 
-\item{reorient}{Reorientation passed to \code{\link{readnii}}}
+\item{reorient}{Reorientation passed to \code{\link[neurobase]{readnii}}}
 
-\item{reference}{Object of class \code{\link{nifti}} to copy header
+\item{reference}{Object of class \code{\link[oro.nifti]{nifti}} to copy header
 information}
 
-\item{...}{Arguments passed to \code{\link{copyNIfTIHeader}} if 
+\item{...}{Arguments passed to \code{\link[neurobase]{copyNIfTIHeader}} if 
 reference is set and \code{img} is \code{antsImage}}
 
 \item{cleanup}{temporary files are deleted after they are read in}
 
-\item{drop_dim}{Should \code{\link{drop_img_dim}} be run after reading? 
-Passed to \code{\link{readnii}}}
+\item{drop_dim}{Should \code{\link[oro.nifti]{drop_img_dim}} be run after reading? 
+Passed to \code{\link[neurobase]{readnii}}}
 
-\item{dtype}{Should \code{\link{datatyper}} be run after reading?
-Passed to \code{\link{readnii}}}
+\item{dtype}{Should \code{\link[neurobase]{datatyper}} be run after reading?
+Passed to \code{\link[neurobase]{readnii}}}
 
 \item{reset_slope}{Reset slope/intercept of image
-Passed to \code{\link{readnii}}}
+Passed to \code{\link[neurobase]{readnii}}}
 }
 \value{
 Object of class \code{nifti}.

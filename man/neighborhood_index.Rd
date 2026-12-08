@@ -7,10 +7,10 @@
 neighborhood_index(img, ...)
 }
 \arguments{
-\item{img}{Object of class \code{\link{nifti}}, character or \code{antsImage}}
+\item{img}{Object of class \code{\link[oro.nifti]{nifti}}, character or \code{antsImage}}
 
 \item{...}{arguments other than \code{get.gradient} passed to 
-\code{\link{getNeighborhoodInMask}}}
+\code{\link[ANTsR]{getNeighborhoodInMask}}}
 }
 \value{
 List similar to the output of \code{\link{neighborhood}}

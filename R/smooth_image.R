@@ -13,7 +13,7 @@
 #' @param verbose (logical) print out command before running
 #' @param retfile logical to indicate if an \code{antsImage} should be returned
 #' (useful for chaining)
-#' @param ... additional arguments passed to \code{\link{smoothImage}}.
+#' @param ... additional arguments passed to \code{\link[ANTsR]{smoothImage}}.
 #' @return Object of class \code{nifti}
 #' @examples
 #' system.time({

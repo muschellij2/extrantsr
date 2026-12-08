@@ -24,7 +24,7 @@ will be taken}
 
 \item{radius}{vector of length 3 for number of voxels to go in each direction.
 Default is 27 neighbors (including voxel at center).  
-Passed to \code{\link{getNeighborhoodInMask}}.}
+Passed to \code{\link[ANTsR]{getNeighborhoodInMask}}.}
 
 \item{method}{Type of correlation.}
 

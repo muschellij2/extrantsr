@@ -7,12 +7,12 @@
 label_mask(img, k = 1)
 }
 \arguments{
-\item{img}{Object of class \code{\link{nifti}} or array}
+\item{img}{Object of class \code{\link[oro.nifti]{nifti}} or array}
 
 \item{k}{Minimum number of voxels for a cluster/component.}
 }
 \value{
-Object of class \code{\link{nifti}}
+Object of class \code{\link[oro.nifti]{nifti}}
 }
 \description{
 Label a binary image with connected components

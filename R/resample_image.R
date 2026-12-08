@@ -3,17 +3,17 @@
 #' @aliases resample_image 
 #' @title Resample an image
 #' @description Resamples an \code{antsImage} or 
-#' \code{\link{nifti}}
+#' \code{\link[oro.nifti]{nifti}}
 #' object
 #' 
-#' @return An \code{antsImage} or \code{\link{nifti}} depending on
+#' @return An \code{antsImage} or \code{\link[oro.nifti]{nifti}} depending on
 #' input
 #' 
 #' @param img character path of image or 
 #' an object of class nifti, or antsImage
 #' @param parameters parameters
 #'  to pass as \code{resampleParams} in
-#'  \code{\link{resampleImage}}
+#'  \code{\link[ANTsR]{resampleImage}}
 #' @param parameter_type Are the parameters in units of 
 #' voxels or millimeters (mm)
 #' @param interpolator what type of interpolation should be

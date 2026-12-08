@@ -50,10 +50,10 @@ extension}
 \item{template.file}{Filename of image to warp to}
 
 \item{interpolator}{interpolation done for
-\code{\link{antsApplyTransforms}}}
+\code{\link[ANTsR]{antsApplyTransforms}}}
 
 \item{other_interpolator}{interpolation done for
-\code{\link{antsApplyTransforms}} for \code{other.files}}
+\code{\link[ANTsR]{antsApplyTransforms}} for \code{other.files}}
 
 \item{other.files}{Filenames of other iamges to be
 transformed with the T1}
@@ -65,7 +65,7 @@ be written}
 to use in before the estimated transformation for one interpolation}
 
 \item{invert_interpolator}{interpolation done for
-\code{\link{antsApplyTransforms}} for \code{invert.file}}
+\code{\link[ANTsR]{antsApplyTransforms}} for \code{invert.file}}
 
 \item{invert.native.fname}{filename of output native file, must have
 same length as \code{invert.file} or be \code{NULL}.}
@@ -73,16 +73,16 @@ same length as \code{invert.file} or be \code{NULL}.}
 \item{invert.file}{Filename of image to invert to native space}
 
 \item{typeofTransform}{type of transformed used, passed to
-\code{\link{antsRegistration}}}
+\code{\link[ANTsR]{antsRegistration}}}
 
 \item{remove.warp}{(logical) Should warping images be deleted?}
 
 \item{outprefix}{Character path of where the warp files should be stored.
 Required if \code{remove.warp = FALSE}}
 
-\item{bet.opts}{Options passed to \code{\link{fslbet}}}
+\item{bet.opts}{Options passed to \code{\link[fslr]{fslbet}}}
 
-\item{betcmd}{BET command used, passed to \code{\link{fslbet}}}
+\item{betcmd}{BET command used, passed to \code{\link[fslr]{fslbet}}}
 
 \item{copy_origin}{Copy image origin from t1, using \code{\link{antsCopyOrigin}}}
 
@@ -102,7 +102,7 @@ but \code{reproducible} must be \code{FALSE}.}
 \item{force_registration}{If \code{TRUE}, then registration will 
 be run even if transforms exist.}
 
-\item{...}{arguments to \code{\link{antsRegistration}}}
+\item{...}{arguments to \code{\link[ANTsR]{antsRegistration}}}
 }
 \value{
 List of the output filenames and transformations

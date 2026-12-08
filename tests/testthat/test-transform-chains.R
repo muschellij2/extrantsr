@@ -175,3 +175,69 @@ test_that("image_similarity works with and without masks", {
                         type = "MeanSquares")
   expect_true(is.finite(vm))
 })
+
+test_that("default whichtoinvert inverts only (affine, displacement field)", {
+  expect_equal(.default_whichtoinvert("a.mat"), FALSE)
+  expect_equal(.default_whichtoinvert(c("1Warp.nii.gz", "0GenericAffine.mat")),
+               c(FALSE, FALSE))
+  expect_equal(.default_whichtoinvert(c("0GenericAffine.mat", "1InverseWarp.nii.gz")),
+               c(TRUE, FALSE))
+  # an affine followed by another affine or a composite is applied forward
+  # (ANTsR <= 0.7.0's own default inverted the first one)
+  expect_equal(.default_whichtoinvert(c("a.mat", "init.txt")), c(FALSE, FALSE))
+  expect_equal(.default_whichtoinvert(c("a.mat", "Composite.h5")), c(FALSE, FALSE))
+  expect_equal(.default_whichtoinvert(c("a.mat", "b.mat", "w.nii.gz")),
+               rep(FALSE, 3))
+  expect_equal(.resolve_whichtoinvert(c(TRUE, TRUE), c("a.mat", "b.txt")),
+               c(TRUE, TRUE))
+  expect_equal(.resolve_whichtoinvert(NULL, c("a.mat", "w.nii")), c(TRUE, FALSE))
+})
+
+test_that("ants_apply_transforms uses the same default on any ANTsR", {
+  fwd = ants_apply_transforms(fixed, fixed, c(txf, txf),
+                              whichtoinvert = c(FALSE, FALSE), ret_ants = TRUE)
+  # (affine .mat, affine .txt): forward
+  txt = tx_file(tx, ".txt")
+  out = ants_apply_transforms(fixed, fixed, c(txf, txt), ret_ants = TRUE)
+  expect_equal(max_abs_diff(out, fwd), 0)
+  # objects are written as .mat, so (object, .txt) behaves the same
+  out_obj = ants_apply_transforms(fixed, fixed, list(tx, txt), ret_ants = TRUE)
+  expect_equal(max_abs_diff(out_obj, fwd), 0)
+  inv1 = ants_apply_transforms(fixed, fixed, c(txf, txt),
+                               whichtoinvert = c(TRUE, FALSE), ret_ants = TRUE)
+  expect_gt(max_abs_diff(inv1, fwd), 1)
+
+  # (affine .mat, composite .h5): forward
+  comp = syn_registration(fixed, moving, writeCompositeTransform = TRUE)
+  chain = c(txf, comp$fwdtransforms)
+  expect_equal(max_abs_diff(
+    ants_apply_transforms(fixed, moving, chain, ret_ants = TRUE),
+    ants_apply_transforms(fixed, moving, chain, whichtoinvert = c(FALSE, FALSE),
+                          ret_ants = TRUE)), 0)
+
+  # (affine .mat, displacement field): the affine is inverted, whether the
+  # field is an image file or a DisplacementFieldTransform (.h5)
+  reg = syn_registration(fixed, moving)
+  inv_explicit = ants_apply_transforms(moving, fixed, reg$invtransforms,
+                                       whichtoinvert = c(TRUE, FALSE),
+                                       ret_ants = TRUE)
+  expect_equal(max_abs_diff(
+    ants_apply_transforms(moving, fixed, reg$invtransforms, ret_ants = TRUE),
+    inv_explicit), 0)
+  dtx = ANTsR::antsrTransformFromDisplacementField(
+    ANTsR::antsImageRead(reg$invtransforms[2]))
+  h5 = tx_file(dtx, ".h5")
+  expect_true(.is_displacement_field_file(h5))
+  expect_false(.is_displacement_field_file(comp$fwdtransforms))
+  expect_equal(.default_whichtoinvert(c(reg$invtransforms[1], h5)), c(TRUE, FALSE))
+  expect_lt(max_abs_diff(
+    ants_apply_transforms(moving, fixed, list(reg$invtransforms[1], dtx),
+                          ret_ants = TRUE),
+    inv_explicit), 1e-3)
+
+  # compose_transform_to_file uses the same default
+  expect_equal(max_abs_diff(
+    ANTsR::antsImageRead(compose_transform_to_file(fixed, fixed, c(txf, txt))),
+    ANTsR::antsImageRead(compose_transform_to_file(
+      fixed, fixed, c(txf, txt), whichtoinvert = c(FALSE, FALSE)))), 0)
+})

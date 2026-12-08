@@ -11,11 +11,11 @@
 #' (infile to template then use inverse transforms)
 #' 
 #' @param typeofTransform type of transformed used, passed to 
-#' \code{\link{antsRegistration}}  
+#' \code{\link[ANTsR]{antsRegistration}}  
 #' @param interpolator interpolation done for 
-#' \code{\link{antsApplyTransforms}} for the structures
+#' \code{\link[ANTsR]{antsApplyTransforms}} for the structures
 #' @param image_interpolator interpolation done for 
-#' \code{\link{antsApplyTransforms}} for the images,
+#' \code{\link[ANTsR]{antsApplyTransforms}} for the images,
 #' rarely used
 #' @param keep_images Keep the \code{template.structs} in 
 #' \code{infile} space

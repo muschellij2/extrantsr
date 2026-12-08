@@ -1,20 +1,20 @@
 #' @title Get Scaled Neighborhood of Voxels from an Image
 #' @description This function wraps the \code{\link{neighborhood}} to
 #' provided scaled neighborhood or its ranks
-#' @param img Object of class \code{\link{nifti}}, character or \code{antsImage}
+#' @param img Object of class \code{\link[oro.nifti]{nifti}}, character or \code{antsImage}
 #' @param mask Binary image of class \code{nifti}, 
 #' \code{antsImage}, \code{character}.  Only neighborhoods inside the mask 
 #' will be taken
 #' @param radius vector of length 3 for number of voxels to go in each direction.
 #' Default is 27 neighbors (including voxel at center).  
-#' Passed to \code{\link{getNeighborhoodInMask}}.
+#' Passed to \code{\link[ANTsR]{getNeighborhoodInMask}}.
 #' @param method If pearson, scaling done on original data.  If spearman,
 #' the ranks.
 #' @param center Should the data be centered
 #' @param scale Should the data be scaled
 #' @param verbose print diagnostic messages
 #'
-#' @return List similar to the output of \code{\link{getNeighborhoodInMask}}
+#' @return List similar to the output of \code{\link[ANTsR]{getNeighborhoodInMask}}
 #' @export
 #' @importFrom matrixStats colSds colRanks
 scaled_neighborhood = function(img, mask = NULL, 

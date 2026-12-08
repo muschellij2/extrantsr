@@ -14,10 +14,10 @@
 #' list mixing these.
 #' @param fixed fixed image defining domain into which the infiles image 
 #' is transformed
-#' @param ... Arguments passed to \code{\link{antsApplyTransforms}}
+#' @param ... Arguments passed to \code{\link[ANTsR]{antsApplyTransforms}}
 #' @export 
-#' @return Object of class \code{\link{nifti}}
-#' @seealso \code{\link{antsApplyTransforms}} 
+#' @return Object of class \code{\link[oro.nifti]{nifti}}
+#' @seealso \code{\link[ANTsR]{antsApplyTransforms}} 
 #' @import methods
 #' @author John Muschelli \email{muschellij2@@gmail.com}  
 setGeneric("apply_multi_reg", function(

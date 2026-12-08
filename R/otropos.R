@@ -10,14 +10,14 @@
 #' "\code{[smoothingFactor,radius]}".  Reset for 3D images, compared to 
 #' 2D default atropos has. 
 #' @param verbose print diagnostic messages
-#' @param ... Additional arguments to be passed to \code{\link{atropos}}
+#' @param ... Additional arguments to be passed to \code{\link[ANTsR]{atropos}}
 #' @param make_mask Logical indicating if mask should be created if
-#' \code{x} is missing.  Mask is made using \code{\link{getMask}} with
+#' \code{x} is missing.  Mask is made using \code{\link[ANTsR]{getMask}} with
 #' first image of \code{a}.
 #' @param reset_origin Should \code{\link{antsCopyOrigin}} be done
 #' on the mask?
 #' @export
-#' @return Result of \code{\link{atropos}}, but with nifti objects.
+#' @return Result of \code{\link[ANTsR]{atropos}}, but with nifti objects.
 otropos <- function(a, 
                     x, 
                     m = "[0.2,1x1x1]", 
@@ -88,7 +88,7 @@ otropos <- function(a,
 #' @param radius the mrf neighborhood.  Length must equal the number
 #' of dimensions of \code{img}
 #' @param ... arguments to pass to \code{\link{otropos}}
-#' @seealso \code{\link{otropos}}, \code{\link{atropos}}
+#' @seealso \code{\link{otropos}}, \code{\link[ANTsR]{atropos}}
 #' @export
 otropos2 <- function(
   img, 

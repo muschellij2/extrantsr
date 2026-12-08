@@ -46,7 +46,7 @@ log_geom_jacobian_image(
 fixed image.  Only one of \code{transformlist} or \code{moving}
 should be specified.  The Jacobian is computed from its displacement
 field: a chain such as \code{$fwdtransforms} of
-\code{\link{antsRegistration}} uses its warp (\code{Warp.nii.gz}); a
+\code{\link[ANTsR]{antsRegistration}} uses its warp (\code{Warp.nii.gz}); a
 single field may be a filename, an \code{antsImage}/\code{nifti}, or a
 \code{DisplacementFieldTransform} \code{antsrTransform}.  Composite
 (\code{.h5}) and affine-only transforms have no separate warp and give

@@ -1,19 +1,19 @@
 
 #' @title Convert NeuroImage Types
 #'
-#' @description Simple wrapper for \code{\link{antsImageRead}} and 
-#' \code{\link{antsImageWrite}} for conversion of image file types. 
+#' @description Simple wrapper for \code{\link[ANTsR]{antsImageRead}} and 
+#' \code{\link[ANTsR]{antsImageWrite}} for conversion of image file types. 
 #' For example, NRRD files with nhdr/raw file formats can be converted to
 #' \code{.nii.gz}.
 #' @param infile input filename
 #' @param outfile output filename with extension
-#' @param ... arguments to be passed to \code{\link{antsImageRead}}
+#' @param ... arguments to be passed to \code{\link[ANTsR]{antsImageRead}}
 #' @export
-#' @return Output from \code{\link{antsImageWrite}} 
+#' @return Output from \code{\link[ANTsR]{antsImageWrite}} 
 c3d <- function(
   infile, # input filename
   outfile, # output filename with extension
-  ... # arguments to be passed to \code{\link{antsImageRead}}
+  ... # arguments to be passed to \code{\link[ANTsR]{antsImageRead}}
   ){
   img = antsImageRead(filename = infile, ...)
   res = antsImageWrite(img, filename = outfile)

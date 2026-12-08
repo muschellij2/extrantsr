@@ -4,7 +4,7 @@
 #' T1, then preprocessing within visit
 #' @param files filenames (or nifti objects) of images to be processed.
 #' Will register to the first scan
-#' @param window Should \code{\link{robust_window}} before running?
+#' @param window Should \code{\link[neurobase]{robust_window}} before running?
 #' @param outfiles (character) name of output files, with extension
 #' @param maskfile Filename (or nifti object) of mask for image to be
 #' registered to
@@ -25,7 +25,7 @@ smri_preproc <- function(
   correction = "N4",
   correct_after_mask = TRUE,
   verbose = TRUE,
-  ... # arguments to \code{\link{antsApplyTransforms}}
+  ... # arguments to \code{\link[ANTsR]{antsApplyTransforms}}
 ){
   if (window) {
     files = check_nifti(files)

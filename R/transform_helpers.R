@@ -48,8 +48,9 @@
 
 # Turn one transform chain into a character vector of filenames that
 # ANTsR::antsApplyTransforms() accepts.  Objects are written to temporary
-# files with the extensions ANTsR uses for them, so ANTsR's default for
-# whichtoinvert sees the same pattern as for the equivalent files:
+# files with the extensions ANTsR uses for them, so the default
+# whichtoinvert (.default_whichtoinvert) sees the same pattern as for the
+# equivalent files:
 #   * linear antsrTransform (and affines from read_transformlist()) -> .mat
 #   * other antsrTransform (e.g. DisplacementFieldTransform)       -> .h5
 #   * displacement-field antsImage / nifti                         -> .nii.gz
@@ -128,6 +129,45 @@
     return(rep(FALSE, length(transformlist)))
   }
   grepl("\\.(mat|txt)$", transformlist)
+}
+
+# Whether a transform file is a displacement field: an image file, or a
+# transform file (e.g. .h5) holding a DisplacementFieldTransform.  The same
+# test as ANTsR's (ANTsX/ANTsR#483); an unreadable file is not a field.
+.is_displacement_field_file = function(file) {
+  if (grepl("\\.(nii|nii\\.gz|nrrd|nhdr|mha|mhd)$", file, ignore.case = TRUE)) {
+    return(TRUE)
+  }
+  if (!file.exists(file)) {
+    return(FALSE)
+  }
+  tx = tryCatch(suppressWarnings(ANTsR::readAntsrTransform(file)),
+                error = function(e) NULL)
+  !is.null(tx) && identical(tx@type, "DisplacementFieldTransform")
+}
+
+# Default whichtoinvert for a chain of filenames when the caller gives none.
+# Only an (affine .mat, displacement field) pair -- the shape of
+# antsRegistration()'s $invtransforms -- inverts its affine.  An affine
+# followed by a composite (.h5) or another affine (.mat/.txt) is applied
+# forward.  This is the rule of ANTsX/ANTsR#483; ANTsR 0.7.0 and earlier
+# inverted the first .mat of any 2-chain whose second element is not .mat,
+# so (affine.mat, Composite.h5) and (affine.mat, init.txt) were inverted.
+# Using it here keeps extrantsr's results the same on either ANTsR.
+.default_whichtoinvert = function(files) {
+  if (length(files) == 2 && grepl("\\.mat$", files[1]) &&
+      .is_displacement_field_file(files[2])) {
+    return(c(TRUE, FALSE))
+  }
+  rep(FALSE, length(files))
+}
+
+# whichtoinvert given by a caller, or the default for these files
+.resolve_whichtoinvert = function(whichtoinvert, files) {
+  if (is.null(whichtoinvert) || all(is.na(whichtoinvert))) {
+    return(.default_whichtoinvert(files))
+  }
+  whichtoinvert
 }
 
 # antsRegistration() output files kept by registration(): affine,

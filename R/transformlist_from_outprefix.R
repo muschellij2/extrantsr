@@ -1,6 +1,6 @@
 #' Get list of transforms that would likely be made with a specific `outprefix`
 #'
-#' @param outprefix If you used this in \code{\link{antsRegistration}}, then
+#' @param outprefix If you used this in \code{\link[ANTsR]{antsRegistration}}, then
 #' what would be the filenames of the transforms
 #' @param typeofTransform transformation to be used in registration
 #' @param only_exists if \code{TRUE}, only those that exists will be returned.

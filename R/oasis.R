@@ -6,25 +6,25 @@
 #' @param skull_strip do skull stripping with FSL BET 
 #' @param skull_stripfile Output skull strip filename
 #' @param correct do N3 Bias correction
-#' @param normalize Normalize data using \code{\link{whitestripe}}
-#' @param normalize_file \code{\link{whitestripe}} image mask
+#' @param normalize Normalize data using \code{\link[WhiteStripe]{whitestripe}}
+#' @param normalize_file \code{\link[WhiteStripe]{whitestripe}} image mask
 #' @param retimg return a nifti object from function
 #' @param outfile output filename should have .nii or .nii.gz 
 #' extension
 #' @param template.file Filename of template to warp to
 #' @param interpolator interpolation done for 
-#' \code{\link{antsApplyTransforms}}
+#' \code{\link[ANTsR]{antsApplyTransforms}}
 #' @param other.files Filenames of other iamges to be 
 #' transformed with the T1
 #' @param other.outfiles Output filenames of \code{other.files} to 
 #' be written
 #' @param typeofTransform type of transformed used, passed to 
-#' \code{\link{antsRegistration}}
+#' \code{\link[ANTsR]{antsRegistration}}
 #' @param remove.warp (logical) Should warping images be deleted?
 #' @param outprefix Character path of where the warp files should be stored.
 #' Required if \code{remove.warp = FALSE}
-#' @param bet.opts Options passed to \code{\link{fslbet}}
-#' @param betcmd BET command used, passed to \code{\link{fslbet}}
+#' @param bet.opts Options passed to \code{\link[fslr]{fslbet}}
+#' @param betcmd BET command used, passed to \code{\link[fslr]{fslbet}}
 #' @param reproducible Sets the seed and 
 #' \code{Sys.setenv(ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS = 1)}.
 #'  See
@@ -35,7 +35,7 @@
 #' running to attempt a more reproducible result.   If \code{NULL}, will not set anything, 
 #' but \code{reproducible} must be \code{FALSE}.    
 #'  
-#' @param ... arguments to \code{\link{whitestripe}}
+#' @param ... arguments to \code{\link[WhiteStripe]{whitestripe}}
 #' @export
 #' @return NULL or object of class nifti for transformed T1 image
 #' @importFrom fslr fslbet get.imgext
@@ -62,7 +62,7 @@ oasis <- function(
   betcmd = "bet",
   reproducible = TRUE,
   seed = 1,      
-  ... # arguments to \code{\link{antsApplyTransforms}} 
+  ... # arguments to \code{\link[ANTsR]{antsApplyTransforms}} 
 ){
   
   if (reproducible) {
@@ -111,18 +111,11 @@ oasis <- function(
   
   #### Run BET
   if (skull_strip){
-    ext = get.imgext()
-    bet_file = tempfile()
-    fslbet(infile = filename, 
-           outfile = bet_file, 
-           opts = bet.opts, 
-           betcmd = betcmd, retimg= FALSE)
-    bet_maskfile = paste0(bet_file, "_mask", ext)
-    bet_file = paste0(bet_file, ext)
-    bet = antsImageRead(bet_file, 3)
-    bet_mask = antsImageRead(bet_maskfile, 3)
+    # BET writes a _mask file only with -m (or -B); take the mask from the
+    # brain image instead
+    bet_mask = .bet_mask(filename, bet.opts = bet.opts, betcmd = betcmd)
     if (!is.null(skull_stripfile)){
-      file.copy(bet_maskfile, skull_stripfile, overwrite = TRUE)
+      antsImageWrite(bet_mask, skull_stripfile)
     }
   }
   
@@ -174,6 +167,8 @@ oasis <- function(
   t1.to.template <- antsApplyTransforms(fixed=template, 
                                         moving=t1N3_bet,
                                         transformlist=antsRegOut.nonlin$fwdtransforms,
+                                        whichtoinvert = .reg_whichtoinvert(
+                                          antsRegOut.nonlin$fwdtransforms),
                                         interpolator=interpolator) 
   
   
@@ -190,6 +185,8 @@ oasis <- function(
       xx = antsApplyTransforms(fixed=t1.to.template, 
                                moving = x, 
                                transformlist=antsRegOut.temp$fwdtransforms,
+                               whichtoinvert = .reg_whichtoinvert(
+                                 antsRegOut.temp$fwdtransforms),
                                interpolator=interpolator)
       xx
     })

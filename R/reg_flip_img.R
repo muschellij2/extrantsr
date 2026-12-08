@@ -1,16 +1,16 @@
 #' @title Flip Image with Registration
 #'
 #' @description This function performs registration to a template
-#' using ANTsR and will run \code{\link{fslswapdim}}
+#' using ANTsR and will run \code{\link[fslr]{fslswapdim}}
 #' @param t1 filename (or nifti objects) of T1 image
 #' @param register Register image to template file
 #' @param native If images are registered, should the native space
 #' normalized image be returned?
 #' @param template.file Filename of template to warp to
 #' @param typeofTransform type of transformed used, passed to 
-#' \code{\link{antsRegistration}} 
+#' \code{\link[ANTsR]{antsRegistration}} 
 #' @param interpolator Interpolation to be performed, passed to
-#' \code{\link{antsRegistration}} 
+#' \code{\link[ANTsR]{antsRegistration}} 
 #' @param t1.outfile Output filename of normalized T1 image
 #' @param other.files Character filenames or list of nifti objects to 
 #' normalize.  In the same space as T1.
@@ -20,9 +20,9 @@
 #' @param mask.outfile Character filename for output 
 #' brain mask.  
 #' @param verbose Print Diagnostic Messages
-#' @param flipx Option for flipping x domain in \code{\link{flip_img}}
-#' @param flipy Option for flipping y domain in \code{\link{flip_img}}
-#' @param flipz Option for flipping z domain in \code{\link{flip_img}}
+#' @param flipx Option for flipping x domain in \code{\link[neurobase]{flip_img}}
+#' @param flipy Option for flipping y domain in \code{\link[neurobase]{flip_img}}
+#' @param flipz Option for flipping z domain in \code{\link[neurobase]{flip_img}}
 #' @param reproducible Sets the seed and 
 #' \code{Sys.setenv(ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS = 1)}.
 #'  See
@@ -32,7 +32,7 @@
 #' \code{Sys.setenv(ANTS_RANDOM_SEED = seed)} before
 #' running to attempt a more reproducible result.   If \code{NULL}, will not set anything, 
 #' but \code{reproducible} must be \code{FALSE}.     
-#' @param ... arguments to \code{\link{flip_img}}
+#' @param ... arguments to \code{\link[neurobase]{flip_img}}
 #' @export
 #' @return List of nifti objects or character filenames
 #' @importFrom fslr fslbet fsldir fslmask
@@ -337,17 +337,23 @@ reg_flip_img <- function(
       message("# Writing out Flipped T1\n")
     }      
     t1 = cal_img(t1)
-    t1 = mask_img(t1, mask)
+    if (!nullmask) {
+      t1 = mask_img(t1, mask)
+    }
     writeNIfTI(t1, filename = nii.stub(t1.outfile))
   }
   if (!nullother){
     if (verbose){
       message("# Writing out Flipped Other Files\n")
     }      
-    print(other.outfiles)
+    if (verbose) {
+      print(other.outfiles)
+    }
     mapply(function(img, fname){
       img = cal_img(img)
-      img = mask_img(img, mask)
+      if (!nullmask) {
+        img = mask_img(img, mask)
+      }
       writeNIfTI(img, filename = nii.stub(fname))
     }, other.files, other.outfiles)
   }

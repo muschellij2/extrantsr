@@ -7,7 +7,7 @@
 group_xyz2(img, k = 1)
 }
 \arguments{
-\item{img}{Object of class \code{\link{nifti}} or array}
+\item{img}{Object of class \code{\link[oro.nifti]{nifti}} or array}
 
 \item{k}{Minimum number of voxels for a cluster/component.
 See \code{\link{ants_bwlabel}}}

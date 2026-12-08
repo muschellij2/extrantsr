@@ -40,10 +40,10 @@ normalized image be returned?}
 \item{template.file}{Filename of template to warp to}
 
 \item{typeofTransform}{type of transformed used, passed to 
-\code{\link{antsRegistration}}}
+\code{\link[ANTsR]{antsRegistration}}}
 
 \item{interpolator}{Interpolation to be performed, passed to
-\code{\link{antsRegistration}}}
+\code{\link[ANTsR]{antsRegistration}}}
 
 \item{type}{Type of whitestripe normalization done}
 
@@ -78,8 +78,8 @@ for discussion.}
 running to attempt a more reproducible result.   If \code{NULL}, will not set anything, 
 but \code{reproducible} must be \code{FALSE}.}
 
-\item{...}{arguments to \code{\link{whitestripe}} or 
-\code{\link{whitestripe_hybrid}}}
+\item{...}{arguments to \code{\link[WhiteStripe]{whitestripe}} or 
+\code{\link[WhiteStripe]{whitestripe_hybrid}}}
 }
 \value{
 List of nifti objects or character filenames

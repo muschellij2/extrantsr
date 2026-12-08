@@ -11,7 +11,7 @@
 \arguments{
 \item{img}{nifti object}
 
-\item{...}{Arguments to be passed to \code{\link{getEmptyImageDimensions}}.}
+\item{...}{Arguments to be passed to \code{\link[neurobase]{getEmptyImageDimensions}}.}
 
 \item{reorient}{Should image be reoriented if a filename?}
 }
@@ -27,5 +27,5 @@ values
 with all the same arguments.
 }
 \seealso{
-\code{\link{getEmptyImageDimensions}}
+\code{\link[neurobase]{getEmptyImageDimensions}}
 }

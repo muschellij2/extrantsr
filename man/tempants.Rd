@@ -11,7 +11,7 @@ tempants(x, gzipped = TRUE, ...)
 
 \item{gzipped}{logical if the tempfile should be gzipped or not}
 
-\item{...}{additional arguments to pass to \code{\link{tempimg}}
+\item{...}{additional arguments to pass to \code{\link[neurobase]{tempimg}}
 if \code{nifti} object}
 }
 \value{

@@ -4,7 +4,7 @@
 #' writes it to a temp file, and appends .nii or .nii.gz
 #' @param x object of class \code{antsImage}
 #' @param gzipped logical if the tempfile should be gzipped or not
-#' @param ... additional arguments to pass to \code{\link{tempimg}}
+#' @param ... additional arguments to pass to \code{\link[neurobase]{tempimg}}
 #' if \code{nifti} object
 #' @export
 #' @return Character value of filename

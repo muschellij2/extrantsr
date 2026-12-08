@@ -29,7 +29,6 @@ Imports:
     stapler,
     magrittr
 BugReports: https://github.com/muschellij2/extrantsr/issues
-RoxygenNote: 7.3.1
 Remotes: muschellij2/neurobase, muschellij2/fslr, bjw34032/oro.nifti,
         muschellij2/kirby21.t1,
         muschellij2/stapler
@@ -46,3 +45,4 @@ VignetteBuilder: knitr
 Encoding: UTF-8
 FSL: true
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1

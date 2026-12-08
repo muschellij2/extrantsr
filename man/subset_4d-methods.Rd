@@ -26,15 +26,15 @@ an object of class nifti, or antsImage}
 
 \item{ind}{subset indexers for the 4th dimension (usually time)}
 
-\item{...}{Arguments passed to \code{\link{copyNIfTIHeader}} or 
-\code{\link{antsCopyImageInfo}}}
+\item{...}{Arguments passed to \code{\link[neurobase]{copyNIfTIHeader}} or 
+\code{\link[ANTsR]{antsCopyImageInfo}}}
 }
 \value{
-An \code{antsImage} or \code{\link{nifti}} depending on
+An \code{antsImage} or \code{\link[oro.nifti]{nifti}} depending on
 input
 }
 \description{
-Subsets an \code{antsImage} or \code{\link{nifti}}
+Subsets an \code{antsImage} or \code{\link[oro.nifti]{nifti}}
 object from 4D
 }
 \examples{

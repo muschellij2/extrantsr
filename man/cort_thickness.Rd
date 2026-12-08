@@ -16,12 +16,12 @@ kk(seg, gray, white, ...)
 
 \item{white}{white matter probability image}
 
-\item{...}{arguments passed to \code{\link{kellyKapowski}}}
+\item{...}{arguments passed to \code{\link[ANTsR]{kellyKapowski}}}
 }
 \value{
 Object of class \code{nifti}.
 }
 \description{
-Wrapper for the \code{\link{kellyKapowski}} function
+Wrapper for the \code{\link[ANTsR]{kellyKapowski}} function
 in ANTsR, that computes cortical thickness.
 }

@@ -46,7 +46,7 @@ extension}
 \item{template.file}{Filename of template to warp to}
 
 \item{interpolator}{interpolation done for 
-\code{\link{antsApplyTransforms}}}
+\code{\link[ANTsR]{antsApplyTransforms}}}
 
 \item{other.files}{Filenames of other iamges to be 
 transformed with the T1}
@@ -62,16 +62,16 @@ created to \code{native.fname}}
 \item{atlas.file}{Filename of atlas used for warping labels}
 
 \item{typeofTransform}{type of transformed used, passed to 
-\code{\link{antsRegistration}}}
+\code{\link[ANTsR]{antsRegistration}}}
 
 \item{remove.warp}{(logical) Should warping images be deleted?}
 
 \item{outprefix}{Character path of where the warp files should be stored.
 Required if \code{remove.warp = FALSE}}
 
-\item{bet.opts}{Options passed to \code{\link{fslbet}}}
+\item{bet.opts}{Options passed to \code{\link[fslr]{fslbet}}}
 
-\item{betcmd}{BET command used, passed to \code{\link{fslbet}}}
+\item{betcmd}{BET command used, passed to \code{\link[fslr]{fslbet}}}
 
 \item{verbose}{Print diagnostic messages}
 
@@ -86,7 +86,7 @@ for discussion.}
 running to attempt a more reproducible result.   If \code{NULL}, will not set anything, 
 but \code{reproducible} must be \code{FALSE}.}
 
-\item{...}{arguments to \code{\link{antsRegistration}}}
+\item{...}{arguments to \code{\link[ANTsR]{antsRegistration}}}
 }
 \value{
 NULL or object of class nifti for transformed T1 image

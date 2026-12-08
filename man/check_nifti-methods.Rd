@@ -18,7 +18,7 @@
 \item{x}{character path of image or 
 an object of class nifti, or array}
 
-\item{reorient}{(logical) passed to \code{\link{readnii}} 
+\item{reorient}{(logical) passed to \code{\link[neurobase]{readnii}} 
 if the image
 is to be re-oriented}
 
@@ -42,5 +42,5 @@ Simple check to see if input is character or of
 class nifti
 }
 \seealso{
-\link{readnii}
+\link[neurobase]{readnii}
 }

@@ -46,9 +46,9 @@ image}
 
 \item{skull_strip}{do Skull stripping with FSL BET}
 
-\item{bet.opts}{Options to pass to \code{\link{fslbet}}}
+\item{bet.opts}{Options to pass to \code{\link[fslr]{fslbet}}}
 
-\item{betcmd}{Command to pass to \code{\link{fslbet}}}
+\item{betcmd}{Command to pass to \code{\link[fslr]{fslbet}}}
 
 \item{within.transform}{Transformation for within-visit registration}
 

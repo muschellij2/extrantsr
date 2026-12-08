@@ -1,16 +1,16 @@
 #' @title Flip Image with Registration
 #'
 #' @description This function performs registration to a template
-#' using ANTsR and will run \code{\link{fslswapdim}}
+#' using ANTsR and will run \code{\link[fslr]{fslswapdim}}
 #' @param t1 filename (or nifti objects) of T1 image
 #' @param register Register image to template file
 #' @param native If images are registered, should the native space
 #' normalized image be returned?
 #' @param template.file Filename of template to warp to
 #' @param typeofTransform type of transformed used, passed to 
-#' \code{\link{antsRegistration}} 
+#' \code{\link[ANTsR]{antsRegistration}} 
 #' @param interpolator Interpolation to be performed, passed to
-#' \code{\link{antsRegistration}} 
+#' \code{\link[ANTsR]{antsRegistration}} 
 #' @param t1.outfile Output filename of normalized T1 image
 #' @param other.files Character filenames or list of nifti objects to 
 #' normalize.  In the same space as T1.
@@ -20,9 +20,9 @@
 #' @param mask.outfile Character filename for output 
 #' brain mask.  
 #' @param verbose Print Diagnostic Messages
-#' @param a Option for x domain in \code{\link{fslswapdim}}
-#' @param b Option for y domain in \code{\link{fslswapdim}}
-#' @param c Option for z domain in \code{\link{fslswapdim}}
+#' @param a Option for x domain in \code{\link[fslr]{fslswapdim}}
+#' @param b Option for y domain in \code{\link[fslr]{fslswapdim}}
+#' @param c Option for z domain in \code{\link[fslr]{fslswapdim}}
 #' @param reproducible Sets the seed and 
 #' \code{Sys.setenv(ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS = 1)}.
 #'  See
@@ -32,7 +32,7 @@
 #' \code{Sys.setenv(ANTS_RANDOM_SEED = seed)} before
 #' running to attempt a more reproducible result.   If \code{NULL}, will not set anything, 
 #' but \code{reproducible} must be \code{FALSE}.   
-#' @param ... arguments to \code{\link{fslswapdim}}
+#' @param ... arguments to \code{\link[fslr]{fslswapdim}}
 #' @export
 #' @importFrom fslr fsldir fslswapdim fslmask
 #' @return List of nifti objects or character filenames
@@ -342,7 +342,9 @@ reg_flip <- function(t1,
     if (verbose){
       message("# Writing out Flipped Other Files\n")
     }      
-    print(other.outfiles)
+    if (verbose) {
+      print(other.outfiles)
+    }
     mapply(function(img, fname){
       img = cal_img(img)
       if (!nullmask){
@@ -350,10 +352,6 @@ reg_flip <- function(t1,
       }
       writeNIfTI(img, filename = nii.stub(fname))
     }, other.files, other.outfiles)
-    rm(list = c("other.files", "other.outfiles"))
-    for (i in 1:10) {
-      gc()
-    }
   }
   if (!nullmask.outfile){
     if (verbose){
@@ -361,10 +359,6 @@ reg_flip <- function(t1,
     }    
     mask = cal_img(mask)
     writeNIfTI(mask, filename = nii.stub(mask.outfile))
-    rm(list = c("other.files", "other.outfiles"))
-    for (i in 1:10) {
-      gc()
-    }    
   }  
   
   return(list(t1 = t1, 

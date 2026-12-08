@@ -4,7 +4,7 @@
 #' @param template Template image  to register input image to.  Set 
 #' to \code{NULL} (recommended)  if want to use from 
 #' \url{https://github.com/poldracklab/pydeface}.
-#' Alternatively, use \code{\link{mni_fname}}.
+#' Alternatively, use \code{\link[fslr]{mni_fname}}.
 #' @param face_mask Mask of image, in same space as \code{template}.
 #' Set to \code{NULL} (recommended) if want to use from 
 #' \url{https://github.com/poldracklab/pydeface}. 

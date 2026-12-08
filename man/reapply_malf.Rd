@@ -38,7 +38,7 @@ registration into \code{infile} space}
 
 \item{outfile}{Fused output filename}
 
-\item{retimg}{Return Image to user using \code{\link{readnii}}}
+\item{retimg}{Return Image to user using \code{\link[neurobase]{readnii}}}
 
 \item{func}{function to combine labels.  See \code{\link{stat_img}}.}
 
@@ -46,7 +46,7 @@ registration into \code{infile} space}
 \code{\link{stat_img}}.}
 
 \item{interpolator}{interpolation done for 
-\code{\link{antsApplyTransforms}}, can be different than original MALF}
+\code{\link[ANTsR]{antsApplyTransforms}}, can be different than original MALF}
 
 \item{verbose}{Print diagnostic output}
 

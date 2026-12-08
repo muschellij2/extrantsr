@@ -3,23 +3,23 @@
 #' @aliases resample_to_target 
 #' @title Resample an Image to a Target Image
 #' @description Resamples an \code{antsImage} or 
-#' \code{\link{nifti}}
+#' \code{\link[oro.nifti]{nifti}}
 #' object to a target
 #' 
-#' @return An \code{antsImage} or \code{\link{nifti}} depending on
+#' @return An \code{antsImage} or \code{\link[oro.nifti]{nifti}} depending on
 #' input
 #' 
 #' @param img character path of image or 
 #' an object of class nifti, or antsImage
 #' @param target image of reference,
 #'  the output will be in this space.  
-#'  Will be coerced using \code{\link{check_ants}}
+#'  Will be coerced using \code{\link[ANTsR]{check_ants}}
 #' @param interpolator what type of interpolation should be
 #' done
 #' @param copy_origin Copy image origin from \code{target}, 
 #' using \code{\link{antsCopyOrigin}}
 #' @param ... additional arguments to pass to 
-#' \code{\link{resampleImageToTarget}}
+#' \code{\link[ANTsR]{resampleImageToTarget}}
 #' 
 #' @export 
 #' @examples 

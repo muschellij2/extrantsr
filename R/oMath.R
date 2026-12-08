@@ -2,9 +2,9 @@
 #'
 #' @description Images are converted \code{nifti} objects
 #' (from the oro.nifti package), an operation is performed using 
-#' \code{\link{iMath}}, and the result is a \code{nifti} object.
+#' \code{\link[ANTsR]{iMath}}, and the result is a \code{nifti} object.
 #' @param img Object of class \code{nifti} 
-#' @param ... Additional arguments passed to \code{\link{iMath}}
+#' @param ... Additional arguments passed to \code{\link[ANTsR]{iMath}}
 #' @param retfile logical to indicate if an \code{antsImage} should be returned
 #' (useful for chaining)
 #' @export

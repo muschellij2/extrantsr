@@ -11,8 +11,8 @@
 \arguments{
 \item{img}{image, nifti object, or array}
 
-\item{inds}{indices of subset from \code{\link{getEmptyImageDimensions}} or
-\code{\link{dropEmptyImageDimensions}}.}
+\item{inds}{indices of subset from \code{\link[neurobase]{getEmptyImageDimensions}} or
+\code{\link[neurobase]{dropEmptyImageDimensions}}.}
 
 \item{reorient}{Should image be reoriented if a filename?}
 
@@ -32,6 +32,6 @@ Simple wrapper for replacing indices with a value
 \code{maskEmptyImageDimensions} with all the same arguments.
 }
 \seealso{
-\code{\link{getEmptyImageDimensions}}, 
-\code{\link{dropEmptyImageDimensions}}
+\code{\link[neurobase]{getEmptyImageDimensions}}, 
+\code{\link[neurobase]{dropEmptyImageDimensions}}
 }

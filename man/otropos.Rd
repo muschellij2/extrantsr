@@ -27,17 +27,17 @@ then mask is created by first}
 
 \item{verbose}{print diagnostic messages}
 
-\item{...}{Additional arguments to be passed to \code{\link{atropos}}}
+\item{...}{Additional arguments to be passed to \code{\link[ANTsR]{atropos}}}
 
 \item{make_mask}{Logical indicating if mask should be created if
-\code{x} is missing.  Mask is made using \code{\link{getMask}} with
+\code{x} is missing.  Mask is made using \code{\link[ANTsR]{getMask}} with
 first image of \code{a}.}
 
 \item{reset_origin}{Should \code{\link{antsCopyOrigin}} be done
 on the mask?}
 }
 \value{
-Result of \code{\link{atropos}}, but with nifti objects.
+Result of \code{\link[ANTsR]{atropos}}, but with nifti objects.
 }
 \description{
 Runs Atropos (a finite mixture model) but with more 

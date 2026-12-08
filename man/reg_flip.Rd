@@ -37,10 +37,10 @@ normalized image be returned?}
 \item{template.file}{Filename of template to warp to}
 
 \item{typeofTransform}{type of transformed used, passed to 
-\code{\link{antsRegistration}}}
+\code{\link[ANTsR]{antsRegistration}}}
 
 \item{interpolator}{Interpolation to be performed, passed to
-\code{\link{antsRegistration}}}
+\code{\link[ANTsR]{antsRegistration}}}
 
 \item{t1.outfile}{Output filename of normalized T1 image}
 
@@ -57,11 +57,11 @@ brain mask.}
 
 \item{verbose}{Print Diagnostic Messages}
 
-\item{a}{Option for x domain in \code{\link{fslswapdim}}}
+\item{a}{Option for x domain in \code{\link[fslr]{fslswapdim}}}
 
-\item{b}{Option for y domain in \code{\link{fslswapdim}}}
+\item{b}{Option for y domain in \code{\link[fslr]{fslswapdim}}}
 
-\item{c}{Option for z domain in \code{\link{fslswapdim}}}
+\item{c}{Option for z domain in \code{\link[fslr]{fslswapdim}}}
 
 \item{reproducible}{Sets the seed and 
 \code{Sys.setenv(ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS = 1)}.
@@ -74,12 +74,12 @@ for discussion.}
 running to attempt a more reproducible result.   If \code{NULL}, will not set anything, 
 but \code{reproducible} must be \code{FALSE}.}
 
-\item{...}{arguments to \code{\link{fslswapdim}}}
+\item{...}{arguments to \code{\link[fslr]{fslswapdim}}}
 }
 \value{
 List of nifti objects or character filenames
 }
 \description{
 This function performs registration to a template
-using ANTsR and will run \code{\link{fslswapdim}}
+using ANTsR and will run \code{\link[fslr]{fslswapdim}}
 }

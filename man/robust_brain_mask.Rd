@@ -25,7 +25,7 @@ robust_brain_mask(
 then \code{fslbin(file=template.file)} is performed.}
 
 \item{nvoxels}{Number of voxels in nxnxn direction to inflate, see
-\code{\link{fslmaths.help}} for \code{-kernel boxv n -dilM}.}
+\code{\link[fslr]{fslmaths.help}} for \code{-kernel boxv n -dilM}.}
 
 \item{ret_mask}{Return mask of robust brain}
 

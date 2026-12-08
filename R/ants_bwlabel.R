@@ -1,6 +1,6 @@
 #' @title ANTs BWLabel Clusters of Certain Size
 #'
-#' @description Get Cluster of certain size from \code{\link{labelClusters}}
+#' @description Get Cluster of certain size from \code{\link[ANTsR]{labelClusters}}
 #' @param img input image
 #' @param k Minimum cluster size needed
 #' @param binary (logical) Should the result be binary or numbered with cluster.
@@ -37,7 +37,7 @@ ants_bwlabel = function(img, k = 1, binary = TRUE) {
 #' @param img input image
 #' @param retfile logical to indicate if an \code{antsImage} should be returned
 #' \code{TRUE} (useful for chaining) or a \code{nifti} image
-#' @param ... additional arguments passed to \code{\link{labelClusters}}
+#' @param ... additional arguments passed to \code{\link[ANTsR]{labelClusters}}
 #' 
 #' @return A \code{antsImage} or a \code{nifti} image, depending on
 #' \code{retfile}

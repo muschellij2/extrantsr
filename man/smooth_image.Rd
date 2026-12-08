@@ -34,7 +34,7 @@ division.}
 \item{retfile}{logical to indicate if an \code{antsImage} should be returned
 (useful for chaining)}
 
-\item{...}{additional arguments passed to \code{\link{smoothImage}}.}
+\item{...}{additional arguments passed to \code{\link[ANTsR]{smoothImage}}.}
 }
 \value{
 Object of class \code{nifti}

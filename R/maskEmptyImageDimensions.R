@@ -7,8 +7,8 @@
 #' @title Apply Masking from Empty Image Dimensions
 #' @description Simple wrapper for replacing indices with a value
 #' @param img image, nifti object, or array
-#' @param inds indices of subset from \code{\link{getEmptyImageDimensions}} or
-#' \code{\link{dropEmptyImageDimensions}}.
+#' @param inds indices of subset from \code{\link[neurobase]{getEmptyImageDimensions}} or
+#' \code{\link[neurobase]{dropEmptyImageDimensions}}.
 #' @param reorient Should image be reoriented if a filename?
 #' @param mask.value Value to replace voxels outside the mask.
 #' @param ... not used
@@ -17,8 +17,8 @@
 #' 
 #' @note \code{apply_empty_dim} is a shorthand for 
 #' \code{maskEmptyImageDimensions} with all the same arguments.
-#' @seealso \code{\link{getEmptyImageDimensions}}, 
-#' \code{\link{dropEmptyImageDimensions}} 
+#' @seealso \code{\link[neurobase]{getEmptyImageDimensions}}, 
+#' \code{\link[neurobase]{dropEmptyImageDimensions}} 
 #' @export
 #' @importFrom neurobase maskEmptyImageDimensions
 #' @importMethodsFrom neurobase maskEmptyImageDimensions

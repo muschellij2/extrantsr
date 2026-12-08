@@ -3,18 +3,18 @@
 #' @description NIfTI data can be converted between \code{antsImage} 
 #' (from the ANTsR package) and nifti S4 objects.
 #' @param img Object of class antsImage 
-#' @param reorient Reorientation passed to \code{\link{readnii}}
-#' @param reference Object of class \code{\link{nifti}} to copy header
+#' @param reorient Reorientation passed to \code{\link[neurobase]{readnii}}
+#' @param reference Object of class \code{\link[oro.nifti]{nifti}} to copy header
 #' information
-#' @param ... Arguments passed to \code{\link{copyNIfTIHeader}} if 
+#' @param ... Arguments passed to \code{\link[neurobase]{copyNIfTIHeader}} if 
 #' reference is set and \code{img} is \code{antsImage}
 #' @param cleanup temporary files are deleted after they are read in
-#' @param drop_dim Should \code{\link{drop_img_dim}} be run after reading? 
-#' Passed to \code{\link{readnii}}
-#' @param dtype Should \code{\link{datatyper}} be run after reading?
-#' Passed to \code{\link{readnii}}
+#' @param drop_dim Should \code{\link[oro.nifti]{drop_img_dim}} be run after reading? 
+#' Passed to \code{\link[neurobase]{readnii}}
+#' @param dtype Should \code{\link[neurobase]{datatyper}} be run after reading?
+#' Passed to \code{\link[neurobase]{readnii}}
 #' @param reset_slope Reset slope/intercept of image
-#' Passed to \code{\link{readnii}}
+#' Passed to \code{\link[neurobase]{readnii}}
 #' @export
 #' @return Object of class \code{nifti}.
 #' @examples
@@ -82,7 +82,7 @@ ants2oro <- function(img,
 #' @param reference Object of class \code{antsImage} to 
 #' copy header information (origin, spacing, direction) (experimental)
 #' @param cleanup temporary files are deleted after they are read in
-#' @param ... arguments passed to \code{\link{checkimg}}
+#' @param ... arguments passed to \code{\link[neurobase]{checkimg}}
 #' @export
 #' @return Object of class \code{antsImage}
 #' @examples
