@@ -5,6 +5,7 @@
 #' @description Wrapper for of \code{neurobase}'s \code{\link[neurobase]{ortho2}} function 
 #' to work with antsImages
 #' @return NULL
+#' @inheritParams neurobase::ortho2
 #' @param x is an object of class \code{antsImage} (or \code{niftiImage}).
 #' @param y is an object of class \code{antsImage} or similar for the
 #' overlay.

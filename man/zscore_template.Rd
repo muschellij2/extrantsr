@@ -36,7 +36,8 @@ template and vice versa}
 
 \item{interpolator}{Interpolator to use, See \code{\link[ANTsR]{antsRegistration}}}
 
-\item{robust}{Should See \code{\link[neurobase]{robust_window}} be used on the image}
+\item{robust}{Should \code{\link[neurobase]{robust_window}} be applied
+to the z-scored image (in native or template space)}
 
 \item{probs}{quantiles to constrain the image these define the window sent 
 to \code{robust_window}}
