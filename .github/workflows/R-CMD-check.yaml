@@ -23,7 +23,7 @@ jobs:
           - {os: macos-latest,   r: 'release'}
           - {os: windows-latest, r: 'release'}
           - {os: ubuntu-latest,   r: 'devel', http-user-agent: 'release'}
-          - {os: ubuntu-latest,   r: 'release'}
+          - {os: ubuntu-latest,   r: 'release', fsl: true}
           - {os: ubuntu-latest,   r: 'oldrel-1'}
 
     env:
@@ -57,6 +57,35 @@ jobs:
         with:
           extra-packages: any::rcmdcheck
           needs: check
+
+      # FSL for the BET/fslmaths/fslswapdim tests: only the tools extrantsr
+      # calls, from FSL's own conda channel (~450 MB, ~2 min, cached)
+      # rather than the full installer.  Installed after the R packages so
+      # its bin/ (first on PATH; fslr runs bare commands once FSLDIR is set)
+      # cannot shadow compilers or libraries the R builds use.
+      - name: Install FSL from its conda channel
+        if: matrix.config.fsl
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: fsl
+          create-args: >-
+            --override-channels
+            -c https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/public/
+            -c conda-forge
+            fsl-base fsl-bet2 fsl-avwutils fsl-misc_scripts
+          cache-environment: true
+          post-cleanup: none
+
+      - name: Point fslr at FSL
+        if: matrix.config.fsl
+        shell: bash -el {0}
+        run: |
+          echo "FSLDIR=$CONDA_PREFIX" >> "$GITHUB_ENV"
+          echo "FSLOUTPUTTYPE=NIFTI_GZ" >> "$GITHUB_ENV"
+          # the FSL tests fail, not skip, if FSL is not found
+          echo "EXTRANTSR_REQUIRE_FSL=true" >> "$GITHUB_ENV"
+          echo "$CONDA_PREFIX/bin" >> "$GITHUB_PATH"
+          "$CONDA_PREFIX/bin/bet" 2>&1 | head -n 3 || true
 
       - uses: r-lib/actions/check-r-package@v2
         with:
