@@ -15,7 +15,7 @@ scaled_neighborhood(
 )
 }
 \arguments{
-\item{img}{Object of class \code{\link{nifti}}, character or \code{antsImage}}
+\item{img}{Object of class \code{\link[oro.nifti]{nifti}}, character or \code{antsImage}}
 
 \item{mask}{Binary image of class \code{nifti}, 
 \code{antsImage}, \code{character}.  Only neighborhoods inside the mask 
@@ -23,7 +23,7 @@ will be taken}
 
 \item{radius}{vector of length 3 for number of voxels to go in each direction.
 Default is 27 neighbors (including voxel at center).  
-Passed to \code{\link{getNeighborhoodInMask}}.}
+Passed to \code{\link[ANTsR]{getNeighborhoodInMask}}.}
 
 \item{method}{If pearson, scaling done on original data.  If spearman,
 the ranks.}
@@ -35,7 +35,7 @@ the ranks.}
 \item{verbose}{print diagnostic messages}
 }
 \value{
-List similar to the output of \code{\link{getNeighborhoodInMask}}
+List similar to the output of \code{\link[ANTsR]{getNeighborhoodInMask}}
 }
 \description{
 This function wraps the \code{\link{neighborhood}} to

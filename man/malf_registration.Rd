@@ -33,10 +33,10 @@ registration into \code{infile} space}
 (infile to template then use inverse transforms)}
 
 \item{typeofTransform}{type of transformed used, passed to 
-\code{\link{antsRegistration}}}
+\code{\link[ANTsR]{antsRegistration}}}
 
 \item{interpolator}{interpolation done for 
-\code{\link{antsApplyTransforms}} for the structures}
+\code{\link[ANTsR]{antsApplyTransforms}} for the structures}
 
 \item{keep_images}{Keep the \code{template.structs} in 
 \code{infile} space}
@@ -53,7 +53,7 @@ registration into \code{infile} space}
 if transforms already exist?}
 
 \item{image_interpolator}{interpolation done for 
-\code{\link{antsApplyTransforms}} for the images,
+\code{\link[ANTsR]{antsApplyTransforms}} for the images,
 rarely used}
 
 \item{...}{Arguments to be passed to \code{\link{registration}}}

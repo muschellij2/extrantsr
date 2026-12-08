@@ -26,15 +26,15 @@ to}
 \code{infile} space}
 
 \item{typeofTransform}{type of transformed used, passed to 
-\code{\link{antsRegistration}}}
+\code{\link[ANTsR]{antsRegistration}}}
 
 \item{interpolator}{interpolation done for 
-\code{\link{antsApplyTransforms}}}
+\code{\link[ANTsR]{antsApplyTransforms}}}
 
 \item{outprefix}{Character path of where the warp files and transformations
 should be stored.}
 
-\item{retimg}{Return image to user using \code{\link{readnii}}}
+\item{retimg}{Return image to user using \code{\link[neurobase]{readnii}}}
 
 \item{verbose}{Print diagnostic output}
 

@@ -7,7 +7,7 @@
 local_quantile_img(img, mask = NULL, radius = rep(1, 3), verbose = TRUE)
 }
 \arguments{
-\item{img}{Object of class \code{\link{nifti}}, character or \code{antsImage}}
+\item{img}{Object of class \code{\link[oro.nifti]{nifti}}, character or \code{antsImage}}
 
 \item{mask}{Binary image of class \code{nifti}, 
 \code{antsImage}, \code{character}.  Only neighborhoods inside the mask 
@@ -15,7 +15,7 @@ will be taken}
 
 \item{radius}{vector of length 3 for number of voxels to go in each direction.
 Default is 27 neighbors (including voxel at center).  
-Passed to \code{\link{getNeighborhoodInMask}}.}
+Passed to \code{\link[ANTsR]{getNeighborhoodInMask}}.}
 
 \item{verbose}{Print diagnostic messages}
 }

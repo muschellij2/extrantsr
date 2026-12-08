@@ -11,14 +11,14 @@
 #' @param retimg (logical) return list of images of class nifti
 #' @param reorient (logical) If retimg, should file be reoriented
 #' when read in?
-#' Passed to \code{\link{readnii}}.
+#' Passed to \code{\link[neurobase]{readnii}}.
 #' @param typeofTransform type of transformed used, passed to
-#' \code{\link{antsRegistration}}
+#' \code{\link[ANTsR]{antsRegistration}}
 #' @param interpolator Interpolation to be performed, passed to
-#' \code{\link{antsRegistration}}
+#' \code{\link[ANTsR]{antsRegistration}}
 #' @param skull_strip do Skull stripping with FSL BET
-#' @param bet.opts Options to pass to \code{\link{fslbet}}
-#' @param betcmd Command to pass to \code{\link{fslbet}}
+#' @param bet.opts Options to pass to \code{\link[fslr]{fslbet}}
+#' @param betcmd Command to pass to \code{\link[fslr]{fslbet}}
 #' @param maskfile Filename (or nifti object) of mask for image to be
 #' registered to
 #' @param correct_after_mask Should the inhomogeneity correction be run
@@ -43,7 +43,7 @@ preprocess_mri_within <- function(
   maskfile = NULL,
   correct_after_mask = FALSE,
   verbose = TRUE,
-  ... # arguments to \code{\link{antsApplyTransforms}}
+  ... # arguments to \code{\link[ANTsR]{antsApplyTransforms}}
 ){
   
   # Expanding paths for ANTsR

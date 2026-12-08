@@ -36,9 +36,9 @@ oasis(
 
 \item{correct}{do N3 Bias correction}
 
-\item{normalize}{Normalize data using \code{\link{whitestripe}}}
+\item{normalize}{Normalize data using \code{\link[WhiteStripe]{whitestripe}}}
 
-\item{normalize_file}{\code{\link{whitestripe}} image mask}
+\item{normalize_file}{\code{\link[WhiteStripe]{whitestripe}} image mask}
 
 \item{retimg}{return a nifti object from function}
 
@@ -48,7 +48,7 @@ extension}
 \item{template.file}{Filename of template to warp to}
 
 \item{interpolator}{interpolation done for 
-\code{\link{antsApplyTransforms}}}
+\code{\link[ANTsR]{antsApplyTransforms}}}
 
 \item{other.files}{Filenames of other iamges to be 
 transformed with the T1}
@@ -57,16 +57,16 @@ transformed with the T1}
 be written}
 
 \item{typeofTransform}{type of transformed used, passed to 
-\code{\link{antsRegistration}}}
+\code{\link[ANTsR]{antsRegistration}}}
 
 \item{remove.warp}{(logical) Should warping images be deleted?}
 
 \item{outprefix}{Character path of where the warp files should be stored.
 Required if \code{remove.warp = FALSE}}
 
-\item{bet.opts}{Options passed to \code{\link{fslbet}}}
+\item{bet.opts}{Options passed to \code{\link[fslr]{fslbet}}}
 
-\item{betcmd}{BET command used, passed to \code{\link{fslbet}}}
+\item{betcmd}{BET command used, passed to \code{\link[fslr]{fslbet}}}
 
 \item{reproducible}{Sets the seed and 
 \code{Sys.setenv(ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS = 1)}.
@@ -79,7 +79,7 @@ for discussion.}
 running to attempt a more reproducible result.   If \code{NULL}, will not set anything, 
 but \code{reproducible} must be \code{FALSE}.}
 
-\item{...}{arguments to \code{\link{whitestripe}}}
+\item{...}{arguments to \code{\link[WhiteStripe]{whitestripe}}}
 }
 \value{
 NULL or object of class nifti for transformed T1 image

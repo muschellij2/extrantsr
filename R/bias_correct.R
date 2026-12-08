@@ -6,14 +6,14 @@
 #' @param outfile (character) resultant image name (optional)
 #' @param retimg (logical) return image of class nifti
 #' @param reorient (logical) If retimg, should file be reoriented when read in?
-#' Passed to \code{\link{readnii}}.
+#' Passed to \code{\link[neurobase]{readnii}}.
 #' @param shrinkfactor Shrink factor passed to 
-#' \code{\link{n3BiasFieldCorrection}}
-#' @param mask Mask to pass to \code{\link{n4BiasFieldCorrection}} 
+#' \code{\link[ANTsR]{n3BiasFieldCorrection}}
+#' @param mask Mask to pass to \code{\link[ANTsR]{n4BiasFieldCorrection}} 
 #' @param verbose print diagnostic output.
 #' @param ... additional arguments passed to 
-#' \code{\link{n3BiasFieldCorrection}} or 
-#'  \code{\link{n4BiasFieldCorrection}} 
+#' \code{\link[ANTsR]{n3BiasFieldCorrection}} or 
+#'  \code{\link[ANTsR]{n4BiasFieldCorrection}} 
 #' @return If \code{retimg} then object of class nifti.  Otherwise,
 #' Result from system command, depends if intern is TRUE or FALSE.
 #' @export

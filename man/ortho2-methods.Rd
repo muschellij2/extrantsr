@@ -14,7 +14,7 @@
   xyz = NULL,
   w = 1,
   col = gray(0:64/64),
-  col.y = hotmetal(),
+  col.y = oro.nifti::hotmetal(),
   zlim = NULL,
   zlim.y = NULL,
   NA.x = FALSE,
@@ -32,7 +32,7 @@
   text.cex = 2,
   text.x = 32,
   text.y = 32,
-  add.orient = TRUE,
+  add.orient = FALSE,
   mfrow = c(2, 2),
   ybreaks = NULL,
   breaks = NULL,
@@ -48,8 +48,10 @@
   clabels = TRUE,
   add = TRUE,
   pdim = NULL,
-  useRaster = TRUE,
+  useRaster = is.null(y),
   mask = NULL,
+  xaxt = "n",
+  yaxt = "n",
   ...
 )
 
@@ -95,13 +97,16 @@
   pdim = NULL,
   useRaster = is.null(y),
   mask = NULL,
+  xaxt = "n",
+  yaxt = "n",
   ...
 )
 }
 \arguments{
-\item{x}{is an object of class \code{antsImage} or similar.}
+\item{x}{is an object of class \code{antsImage} (or \code{niftiImage}).}
 
-\item{y}{is an object of class \code{antsImage} or similar for the overlay.}
+\item{y}{is an object of class \code{antsImage} or similar for the
+overlay.}
 
 \item{xyz}{is the coordinate for the center of the crosshairs.}
 
@@ -161,9 +166,9 @@ the fourth (unused) pane.}
 
 \item{addlegend}{(logical) add legend?}
 
-\item{leg.x}{(numeric) x coord for legend}
+\item{leg.x}{(numeric) x coordinate for legend}
 
-\item{leg.y}{(numeric) y coord for legend}
+\item{leg.y}{(numeric) y coordinate for legend}
 
 \item{legend}{(character) legend text}
 
@@ -177,12 +182,12 @@ the fourth (unused) pane.}
 
 \item{ycolorbar}{(logical) Should a colorbar for \code{y} be plotted}
 
-\item{clabels}{Label for colorbar (see \code{\link{colorbar}})}
+\item{clabels}{Label for colorbar (see \code{\link[neurobase]{colorbar}})}
 
 \item{add}{Should the y-plot be added or its own plot?  Used
 in \code{double_ortho}}
 
-\item{pdim}{Pixel dimensions if passing in arrays.}
+\item{pdim}{Pixel dimensions; by default the spacing of \code{x}.}
 
 \item{useRaster}{logical; if TRUE a bitmap raster is used to 
 plot the image instead of polygons.  Passed to 
@@ -191,10 +196,20 @@ plot the image instead of polygons.  Passed to
 \item{mask}{If a mask is passed, \code{drop_empty_dim} is applied 
 to both \code{x} and \code{y}}
 
-\item{...}{other arguments to the image function may be provided here.}
+\item{xaxt}{A character which specifies the x axis type. `"n"` means none.
+See [graphics::par()]}
+
+\item{yaxt}{A character which specifies the y axis type. `"n"` means none.
+See [graphics::par()]}
+
+\item{...}{other arguments passed to \code{\link[neurobase]{ortho2}}
+(e.g. \code{xyz}, \code{col.y}, \code{zlim}, \code{mask}).  For an
+\code{antsImage}, \code{add.orient} and \code{useRaster} default to
+\code{TRUE}.  The arguments are not repeated here, so this method
+follows the \code{ortho2} of the installed \pkg{neurobase}.}
 }
 \description{
-Wrapper for of \code{neurobase}'s \code{\link{ortho2}} function 
+Wrapper for of \code{neurobase}'s \code{\link[neurobase]{ortho2}} function 
 to work with antsImages
 }
 \note{

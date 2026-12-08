@@ -3,7 +3,7 @@
 #' @description Wraps \code{getMask} from \code{ANTsR} for 
 #' nifti objects
 #' @param img Object of class nifti or character filename
-#' @param ... arguments to \code{\link{getMask}} 
+#' @param ... arguments to \code{\link[ANTsR]{getMask}} 
 #' @export
 #' @return Object of class \code{nifti}
 oMask = function(img, ...){

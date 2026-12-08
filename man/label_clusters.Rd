@@ -9,7 +9,7 @@ label_clusters(img, ..., retfile = FALSE)
 \arguments{
 \item{img}{input image}
 
-\item{...}{additional arguments passed to \code{\link{labelClusters}}}
+\item{...}{additional arguments passed to \code{\link[ANTsR]{labelClusters}}}
 
 \item{retfile}{logical to indicate if an \code{antsImage} should be returned
 \code{TRUE} (useful for chaining) or a \code{nifti} image}

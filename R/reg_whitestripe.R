@@ -9,9 +9,9 @@
 #' normalized image be returned?
 #' @param template.file Filename of template to warp to
 #' @param typeofTransform type of transformed used, passed to 
-#' \code{\link{antsRegistration}} 
+#' \code{\link[ANTsR]{antsRegistration}} 
 #' @param interpolator Interpolation to be performed, passed to
-#' \code{\link{antsRegistration}} 
+#' \code{\link[ANTsR]{antsRegistration}} 
 #' @param type Type of whitestripe normalization done
 #' @param t1.outfile Output filename of normalized T1 image
 #' @param t2.outfile Output filename of normalized T2 image
@@ -34,8 +34,8 @@
 #' \code{Sys.setenv(ANTS_RANDOM_SEED = seed)} before
 #' running to attempt a more reproducible result.   If \code{NULL}, will not set anything, 
 #' but \code{reproducible} must be \code{FALSE}.     
-#' @param ... arguments to \code{\link{whitestripe}} or 
-#' \code{\link{whitestripe_hybrid}}
+#' @param ... arguments to \code{\link[WhiteStripe]{whitestripe}} or 
+#' \code{\link[WhiteStripe]{whitestripe_hybrid}}
 #' @export
 #' @return List of nifti objects or character filenames
 reg_whitestripe <- function(
@@ -439,7 +439,9 @@ reg_whitestripe <- function(
       message("# Writing out Normalized T1\n")
     }      
     t1 = cal_img(t1)
-    t1 = mask_img(t1, mask)
+    if (!nullmask) {
+      t1 = mask_img(t1, mask)
+    }
     writeNIfTI(t1, filename = nii.stub(t1.outfile))
   }
   if (!nullt2){
@@ -447,17 +449,23 @@ reg_whitestripe <- function(
       message("# Writing out Normalized T2\n")
     }      
     t2 = cal_img(t2)
-    t2 = mask_img(t2, mask)
+    if (!nullmask) {
+      t2 = mask_img(t2, mask)
+    }
     writeNIfTI(t2, filename = nii.stub(t2.outfile))
   }
   if (!nullother){
     if (verbose){
       message("# Writing out Normalized Other Files\n")
     }      
-    print(other.outfiles)
+    if (verbose) {
+      print(other.outfiles)
+    }
     mapply(function(img, fname){
       img = cal_img(img)
-      img = mask_img(img, mask)
+      if (!nullmask) {
+        img = mask_img(img, mask)
+      }
       writeNIfTI(img, filename = nii.stub(fname))
     }, other.files, other.outfiles)
   }

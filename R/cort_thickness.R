@@ -1,11 +1,11 @@
 #' @title Compute cortical thickness using Kelly Kapowski (ANTsR)
-#' @description Wrapper for the \code{\link{kellyKapowski}} function
+#' @description Wrapper for the \code{\link[ANTsR]{kellyKapowski}} function
 #' in ANTsR, that computes cortical thickness.
 #' 
 #' @param seg segmentation image
 #' @param gray gray matter probability image
 #' @param white white matter probability image
-#' @param ... arguments passed to \code{\link{kellyKapowski}}
+#' @param ... arguments passed to \code{\link[ANTsR]{kellyKapowski}}
 #'
 #' @return Object of class \code{nifti}.
 #' @export

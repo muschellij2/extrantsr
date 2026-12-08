@@ -7,7 +7,7 @@
 reorder_neigh_indices(indices, img.dim)
 }
 \arguments{
-\item{indices}{Indices from \code{\link{getNeighborhoodInMask}}}
+\item{indices}{Indices from \code{\link[ANTsR]{getNeighborhoodInMask}}}
 
 \item{img.dim}{Image dimension from which neighborhood was taken}
 }
@@ -16,6 +16,6 @@ List of new indices, the ordering, and a binary array which has a
 1 where the indices are located
 }
 \description{
-The output from \code{\link{getNeighborhoodInMask}} gets reordered
+The output from \code{\link[ANTsR]{getNeighborhoodInMask}} gets reordered
 to match that which R uses for array to indices.
 }

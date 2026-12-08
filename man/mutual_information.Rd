@@ -12,7 +12,7 @@ mutual_information(image1, image2, ...)
 \item{image2}{Object of class \code{nifti} or character filename}
 
 \item{...}{Additional arguments passed to 
-\code{\link{antsImageMutualInformation}}}
+\code{\link[ANTsR]{antsImageMutualInformation}}}
 }
 \value{
 Numeric
@@ -20,7 +20,7 @@ Numeric
 \description{
 Images are converted \code{nifti} objects
 (from the oro.nifti package), an operation is performed using 
-\code{\link{antsImageMutualInformation}}
+\code{\link[ANTsR]{antsImageMutualInformation}}
 }
 \examples{
 library(ANTsR)

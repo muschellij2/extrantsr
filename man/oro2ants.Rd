@@ -14,7 +14,7 @@ copy header information (origin, spacing, direction) (experimental)}
 
 \item{cleanup}{temporary files are deleted after they are read in}
 
-\item{...}{arguments passed to \code{\link{checkimg}}}
+\item{...}{arguments passed to \code{\link[neurobase]{checkimg}}}
 }
 \value{
 Object of class \code{antsImage}

@@ -43,7 +43,7 @@ registration into \code{infile} space}
 
 \item{outfile}{Fused output filename}
 
-\item{retimg}{Return Image to user using \code{\link{readnii}}}
+\item{retimg}{Return Image to user using \code{\link[neurobase]{readnii}}}
 
 \item{func}{function to combine labels.  See \code{\link{stat_img}}.}
 
@@ -57,10 +57,10 @@ registration into \code{infile} space}
 \code{keep_regs = TRUE}}
 
 \item{interpolator}{interpolation done for 
-\code{\link{antsApplyTransforms}}}
+\code{\link[ANTsR]{antsApplyTransforms}}}
 
 \item{typeofTransform}{type of transformed used, passed to 
-\code{\link{antsRegistration}}}
+\code{\link[ANTsR]{antsRegistration}}}
 
 \item{verbose}{Print diagnostic output}
 

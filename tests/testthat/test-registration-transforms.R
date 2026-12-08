@@ -177,21 +177,28 @@ test_that("jacobian_image takes chains, fields and displacement transforms", {
 
 test_that("registration skull strips with BET and masks other grids", {
   skip_if_not(have_fsl(), "FSL not available")
-  head = blob_image(n = 40, ctr = c(20, 20, 20), r = c(12, 14, 10))
-  head_file = tempfile(fileext = ".nii.gz")
-  ANTsR::antsImageWrite(head, head_file)
+  head = head_image()
+  head_file = write_tmp(head)
   # other image on a coarser grid
   coarse = ANTsR::resampleImage(head, c(2, 2, 2), useVoxels = FALSE)
-  coarse_file = tempfile(fileext = ".nii.gz")
-  ANTsR::antsImageWrite(coarse, coarse_file)
-  coarse_out = tempfile(fileext = ".nii.gz")
-  reg = registration(filename = head_file, template.file = head,
-                     skull_strip = TRUE, typeofTransform = "Rigid",
-                     bet.opts = "-B -f 0.1",
-                     other.files = coarse_file, other.outfiles = coarse_out,
-                     copy_origin = FALSE,
-                     retimg = FALSE, outfile = tempfile(fileext = ".nii.gz"),
-                     verbose = FALSE)
+  coarse_file = write_tmp(coarse)
+  coarse_out = nii_tmp()
+  reg = quietly(registration(
+    filename = head_file, template.file = head,
+    skull_strip = TRUE, typeofTransform = "Rigid", bet.opts = "-f 0.5",
+    other.files = coarse_file, other.outfiles = coarse_out,
+    copy_origin = FALSE, interpolator = "Linear",
+    retimg = FALSE, outfile = nii_tmp(), verbose = FALSE))
   expect_true(file.exists(reg$outfile))
   expect_true(file.exists(coarse_out))
+  # the skull shell (intensity ~50) is removed, the white matter kept
+  arr = as.array(head)
+  skull = arr > 40 & arr < 60
+  out = as.array(ANTsR::antsImageRead(reg$outfile))
+  expect_lt(mean(out[skull]), 0.25 * mean(arr[skull]))
+  expect_gt(mean(out[arr > 100]), 90)
+  # the coarse image is masked by the resampled mask, then registered
+  other = as.array(ANTsR::antsImageRead(coarse_out))
+  expect_equal(dim(other), dim(head))
+  expect_lt(mean(other[skull]), 0.5 * mean(arr[skull]))
 })

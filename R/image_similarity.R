@@ -1,13 +1,13 @@
 #' Compute Image Similarity Metrics
 #'
 #' @param image1 Object of class \code{nifti} or character filename.
-#' Passed to the \code{fixed} image in \code{\link{imageSimilarity}}
+#' Passed to the \code{fixed} image in \code{\link[ANTsR]{imageSimilarity}}
 #' @param image2 Object of class \code{nifti} or character filename
-#' Passed to the \code{moving} image in \code{\link{imageSimilarity}}
+#' Passed to the \code{moving} image in \code{\link[ANTsR]{imageSimilarity}}
 #' @param image1_mask Mask for first image (optional)
 #' @param image2_mask Mask for second image (optional)
 #' @param ... Additional arguments to pass to
-#' \code{\link{imageSimilarity}}
+#' \code{\link[ANTsR]{imageSimilarity}}
 #' @note Not all metrics are symmetric.
 #'
 #' @return A numeric value

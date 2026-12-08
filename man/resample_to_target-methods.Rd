@@ -66,7 +66,7 @@ an object of class nifti, or antsImage}
 
 \item{target}{image of reference,
 the output will be in this space.  
-Will be coerced using \code{\link{check_ants}}}
+Will be coerced using \code{\link[ANTsR]{check_ants}}}
 
 \item{interpolator}{what type of interpolation should be
 done}
@@ -75,15 +75,15 @@ done}
 using \code{\link{antsCopyOrigin}}}
 
 \item{...}{additional arguments to pass to 
-\code{\link{resampleImageToTarget}}}
+\code{\link[ANTsR]{resampleImageToTarget}}}
 }
 \value{
-An \code{antsImage} or \code{\link{nifti}} depending on
+An \code{antsImage} or \code{\link[oro.nifti]{nifti}} depending on
 input
 }
 \description{
 Resamples an \code{antsImage} or 
-\code{\link{nifti}}
+\code{\link[oro.nifti]{nifti}}
 object to a target
 }
 \examples{

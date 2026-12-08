@@ -13,7 +13,7 @@
 #' extension
 #' @param template.file Filename of template to warp to
 #' @param interpolator interpolation done for 
-#' \code{\link{antsApplyTransforms}}
+#' \code{\link[ANTsR]{antsApplyTransforms}}
 #' @param other.files Filenames of other iamges to be 
 #' transformed with the T1
 #' @param other.outfiles Output filenames of \code{other.files} to 
@@ -23,12 +23,12 @@
 #' @param native.fname filename of native cerebellum file
 #' @param atlas.file Filename of atlas used for warping labels
 #' @param typeofTransform type of transformed used, passed to 
-#' \code{\link{antsRegistration}}
+#' \code{\link[ANTsR]{antsRegistration}}
 #' @param remove.warp (logical) Should warping images be deleted?
 #' @param outprefix Character path of where the warp files should be stored.
 #' Required if \code{remove.warp = FALSE}
-#' @param bet.opts Options passed to \code{\link{fslbet}}
-#' @param betcmd BET command used, passed to \code{\link{fslbet}}
+#' @param bet.opts Options passed to \code{\link[fslr]{fslbet}}
+#' @param betcmd BET command used, passed to \code{\link[fslr]{fslbet}}
 #' @param verbose Print diagnostic messages
 #' @param reproducible Sets the seed and 
 #' \code{Sys.setenv(ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS = 1)}.
@@ -39,7 +39,7 @@
 #' \code{Sys.setenv(ANTS_RANDOM_SEED = seed)} before
 #' running to attempt a more reproducible result.   If \code{NULL}, will not set anything, 
 #' but \code{reproducible} must be \code{FALSE}.   
-#' @param ... arguments to \code{\link{antsRegistration}}
+#' @param ... arguments to \code{\link[ANTsR]{antsRegistration}}
 #' @export
 #' @return NULL or object of class nifti for transformed T1 image
 #' @importFrom fslr get.imgext
@@ -65,7 +65,7 @@ ants_regwrite <- function(filename, # filename of T1 image
                           verbose = TRUE,
                           reproducible = TRUE,
                           seed = 1,                          
-                          ... # arguments to \code{\link{antsRegistration}} 
+                          ... # arguments to \code{\link[ANTsR]{antsRegistration}} 
 ){
   
   if (reproducible) {
@@ -199,6 +199,8 @@ ants_regwrite <- function(filename, # filename of T1 image
   t1.to.template <- antsApplyTransforms(fixed=template, 
                                         moving=t1N3,
                                         transformlist=antsRegOut.nonlin$fwdtransforms,
+                                        whichtoinvert = .reg_whichtoinvert(
+                                          antsRegOut.nonlin$fwdtransforms),
                                         interpolator=interpolator) 
   
   
@@ -250,6 +252,8 @@ ants_regwrite <- function(filename, # filename of T1 image
       antsApplyTransforms(fixed = template, 
                           moving = x, 
                           transformlist = antsRegOut.nonlin$fwdtransforms,
+                          whichtoinvert = .reg_whichtoinvert(
+                            antsRegOut.nonlin$fwdtransforms),
                           interpolator = interpolator
       )
     })

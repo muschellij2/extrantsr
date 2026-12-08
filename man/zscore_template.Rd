@@ -30,13 +30,14 @@ template and vice versa}
 
 \item{sd.img}{SD image to be divded}
 
-\item{outfile}{Output filename.  Will use \code{\link{writenii}} to write}
+\item{outfile}{Output filename.  Will use \code{\link[neurobase]{writenii}} to write}
 
-\item{typeofTransform}{Transform for registration.  See \code{\link{antsRegistration}}}
+\item{typeofTransform}{Transform for registration.  See \code{\link[ANTsR]{antsRegistration}}}
 
-\item{interpolator}{Interpolator to use, See \code{\link{antsRegistration}}}
+\item{interpolator}{Interpolator to use, See \code{\link[ANTsR]{antsRegistration}}}
 
-\item{robust}{Should See \code{\link{robust_window}} be used on the image}
+\item{robust}{Should \code{\link[neurobase]{robust_window}} be applied
+to the z-scored image (in native or template space)}
 
 \item{probs}{quantiles to constrain the image these define the window sent 
 to \code{robust_window}}

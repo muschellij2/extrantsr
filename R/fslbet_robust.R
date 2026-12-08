@@ -9,11 +9,11 @@
 #' @param correction (character) N3 or N4 correction?  
 #' @param recog Rerun bet with a new center of gravity (COG) estimate
 #' @param reorient (logical) If retimg, should file be reoriented when read in?
-#' Passed to \code{\link{readnii}}. 
-#' @param bet.opts Options for \code{\link{fslbet}}
-#' @param nvoxels Number of voxels to dilate/erode.  See \code{\link{fslfill2}}.
+#' Passed to \code{\link[neurobase]{readnii}}. 
+#' @param bet.opts Options for \code{\link[fslr]{fslbet}}
+#' @param nvoxels Number of voxels to dilate/erode.  See \code{\link[fslr]{fslfill2}}.
 #' If \code{nvoxels = 0}, then no smoothing is done.
-#' @param swapdim Use \code{\link{fslswapdim}} to reorient image
+#' @param swapdim Use \code{\link[fslr]{fslswapdim}} to reorient image
 #' @param remove.neck Run \code{\link{remove_neck}} to register the template to a 
 #' thresholded image to remove neck slices.
 #' @param remover if \code{remove.neck = TRUE}, then which function
@@ -32,10 +32,10 @@
 #' @note This function first thresholds an image, runs a rigid registration
 #' (default in \code{\link{remove_neck}}) to drop any slices below the transformed
 #' skull stripped template to remove neck slices.  The neck-removed image is 
-#' then skull stripped using defaults in \code{\link{fslbet}}.  A new 
-#' center of gravity is estiamted using \code{\link{cog}}, then the image is
+#' then skull stripped using defaults in \code{\link[fslr]{fslbet}}.  A new 
+#' center of gravity is estiamted using \code{\link[neurobase]{cog}}, then the image is
 #' skull stripped again using the new cog. After the skull stripped mask is 
-#' created, the image is dilated and eroded using \code{\link{fslfill2}} to
+#' created, the image is dilated and eroded using \code{\link[fslr]{fslfill2}} to
 #' fill holes using a box kernel with the number of voxels \code{nvoxels} in 
 #' all 3 directions.
 #' @examples 

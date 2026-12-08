@@ -2,15 +2,15 @@
 #' @docType methods 
 #' @aliases subset_4d 
 #' @title Subset a 4D image
-#' @description Subsets an \code{antsImage} or \code{\link{nifti}}
+#' @description Subsets an \code{antsImage} or \code{\link[oro.nifti]{nifti}}
 #' object from 4D
-#' @return An \code{antsImage} or \code{\link{nifti}} depending on
+#' @return An \code{antsImage} or \code{\link[oro.nifti]{nifti}} depending on
 #' input
 #' @param img character path of image or 
 #' an object of class nifti, or antsImage
 #' @param ind subset indexers for the 4th dimension (usually time)
-#' @param ... Arguments passed to \code{\link{copyNIfTIHeader}} or 
-#' \code{\link{antsCopyImageInfo}}
+#' @param ... Arguments passed to \code{\link[neurobase]{copyNIfTIHeader}} or 
+#' \code{\link[ANTsR]{antsCopyImageInfo}}
 #' @export 
 #' @examples 
 #' library(oro.nifti)

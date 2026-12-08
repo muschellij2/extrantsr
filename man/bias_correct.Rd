@@ -36,18 +36,18 @@ bias_correct_ants(
 \item{retimg}{(logical) return image of class nifti}
 
 \item{reorient}{(logical) If retimg, should file be reoriented when read in?
-Passed to \code{\link{readnii}}.}
+Passed to \code{\link[neurobase]{readnii}}.}
 
 \item{shrinkfactor}{Shrink factor passed to 
-\code{\link{n3BiasFieldCorrection}}}
+\code{\link[ANTsR]{n3BiasFieldCorrection}}}
 
-\item{mask}{Mask to pass to \code{\link{n4BiasFieldCorrection}}}
+\item{mask}{Mask to pass to \code{\link[ANTsR]{n4BiasFieldCorrection}}}
 
 \item{verbose}{print diagnostic output.}
 
 \item{...}{additional arguments passed to 
-\code{\link{n3BiasFieldCorrection}} or 
- \code{\link{n4BiasFieldCorrection}}}
+\code{\link[ANTsR]{n3BiasFieldCorrection}} or 
+ \code{\link[ANTsR]{n4BiasFieldCorrection}}}
 }
 \value{
 If \code{retimg} then object of class nifti.  Otherwise,

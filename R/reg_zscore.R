@@ -1,16 +1,16 @@
 #' @title Z-score Normalization
 #'
 #' @description This function performs registration to a template
-#' using ANTsR and will run \code{\link{zscore_img}}
+#' using ANTsR and will run \code{\link[neurobase]{zscore_img}}
 #' @param t1 filename (or nifti objects) of T1 image
 #' @param register Register image to template file
 #' @param native If images are registered, should the native space
 #' normalized image be returned?
 #' @param template.file Filename of template to warp to
 #' @param typeofTransform type of transformed used, passed to 
-#' \code{\link{antsRegistration}} 
+#' \code{\link[ANTsR]{antsRegistration}} 
 #' @param interpolator Interpolation to be performed, passed to
-#' \code{\link{antsRegistration}} 
+#' \code{\link[ANTsR]{antsRegistration}} 
 #' @param t1.outfile Output filename of normalized T1 image
 #' @param other.files Character filenames or list of nifti objects to 
 #' normalize.  In the same space as T1.
@@ -29,7 +29,7 @@
 #' \code{Sys.setenv(ANTS_RANDOM_SEED = seed)} before
 #' running to attempt a more reproducible result.   If \code{NULL}, will not set anything, 
 #' but \code{reproducible} must be \code{FALSE}.    
-#' @param ... arguments to \code{\link{zscore_img}}
+#' @param ... arguments to \code{\link[neurobase]{zscore_img}}
 #' @export
 #' @return List of nifti objects or character filenames
 #' @importFrom fslr fsldir fslmask
@@ -247,23 +247,20 @@ reg_zscore <- function(t1,
   if (verbose){
     message("# Running Z-scoring Normalization\n")
   }
+  # neurobase::zscore_img() fails on mask = NULL, so z-score over the
+  # whole image when no mask is given
+  zmask = function(img) {
+    if (nullmask) {
+      return(niftiarr(img, array(1, dim = dim(img))))
+    }
+    mask
+  }
   if (!nullt1){
-    t1 = dtype(zscore_img(t1, mask = 
-                            if (nullmask){
-                              NULL
-                            } else {
-                              mask
-                            }, ...))
+    t1 = dtype(zscore_img(t1, mask = zmask(t1), ...))
   }
   if (!nullother){
     other.files = lapply(other.files, function(x){
-      dtype(zscore_img(x, mask = 
-                         if (nullmask){
-                           NULL
-                         } else {
-                           mask
-                         }, ...)
-      )    
+      dtype(zscore_img(x, mask = zmask(x), ...))
     })
   }  
   
@@ -333,17 +330,23 @@ reg_zscore <- function(t1,
       message("# Writing out Z-score Normalized T1\n")
     }      
     t1 = cal_img(t1)
-    t1 = mask_img(t1, mask)
+    if (!nullmask) {
+      t1 = mask_img(t1, mask)
+    }
     writeNIfTI(t1, filename = nii.stub(t1.outfile))
   }
   if (!nullother){
     if (verbose){
       message("# Writing out Z-score Normalized Other Files\n")
     }      
-    print(other.outfiles)
+    if (verbose) {
+      print(other.outfiles)
+    }
     mapply(function(img, fname){
       img = cal_img(img)
-      img = mask_img(img, mask)
+      if (!nullmask) {
+        img = mask_img(img, mask)
+      }
       writeNIfTI(img, filename = nii.stub(fname))
     }, other.files, other.outfiles)
   }

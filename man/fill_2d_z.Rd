@@ -7,7 +7,7 @@
 fill_2d_z(img, fill_size = 7, verbose = TRUE, dilate = TRUE, erode = TRUE)
 }
 \arguments{
-\item{img}{Object of class \code{\link{nifti}} or \code{antsImage}}
+\item{img}{Object of class \code{\link[oro.nifti]{nifti}} or \code{antsImage}}
 
 \item{fill_size}{Size of fill (in voxels)}
 
@@ -23,6 +23,6 @@ allows for the function to perform erosion/dilation only with zero-padding.}
 Filled object with same class as \code{img}
 }
 \description{
-Fills in a binary image using \code{\link{iMath}}, 
+Fills in a binary image using \code{\link[ANTsR]{iMath}}, 
 using dilation erosion but with zero padding built in.
 }

@@ -34,10 +34,10 @@ normalized image be returned?}
 \item{template.file}{Filename of template to warp to}
 
 \item{typeofTransform}{type of transformed used, passed to 
-\code{\link{antsRegistration}}}
+\code{\link[ANTsR]{antsRegistration}}}
 
 \item{interpolator}{Interpolation to be performed, passed to
-\code{\link{antsRegistration}}}
+\code{\link[ANTsR]{antsRegistration}}}
 
 \item{t1.outfile}{Output filename of normalized T1 image}
 
@@ -65,12 +65,12 @@ for discussion.}
 running to attempt a more reproducible result.   If \code{NULL}, will not set anything, 
 but \code{reproducible} must be \code{FALSE}.}
 
-\item{...}{arguments to \code{\link{zscore_img}}}
+\item{...}{arguments to \code{\link[neurobase]{zscore_img}}}
 }
 \value{
 List of nifti objects or character filenames
 }
 \description{
 This function performs registration to a template
-using ANTsR and will run \code{\link{zscore_img}}
+using ANTsR and will run \code{\link[neurobase]{zscore_img}}
 }

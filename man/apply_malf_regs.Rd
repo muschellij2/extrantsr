@@ -37,7 +37,7 @@ registration into \code{infile} space}
 instead of forward)}
 
 \item{interpolator}{interpolation done for 
-\code{\link{antsApplyTransforms}}, can be different than original MALF}
+\code{\link[ANTsR]{antsApplyTransforms}}, can be different than original MALF}
 
 \item{verbose}{Print diagnostic output}
 

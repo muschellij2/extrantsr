@@ -25,7 +25,7 @@ brain_extract(
 \item{typeofTransform}{registration type: 'SyNabp' (better, slower), 
 'SyN' (fast)}
 
-\item{correct}{Should \code{\link{abpN4}} be performed first?}
+\item{correct}{Should \code{\link[ANTsR]{abpN4}} be performed first?}
 
 \item{reproducible}{Sets the seed and 
 \code{Sys.setenv(ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS = 1)}.
@@ -38,13 +38,13 @@ for discussion.}
 running to attempt a more reproducible result.   If \code{NULL}, will not set anything, 
 but \code{reproducible} must be \code{FALSE}.}
 
-\item{...}{additional arguments passed to \code{\link{abpBrainExtraction}}}
+\item{...}{additional arguments passed to \code{\link[ANTsR]{abpBrainExtraction}}}
 }
 \value{
 A list of the brain image, brain mask, k-means segmentation,
 and transformations.
 }
 \description{
-This function wraps \code{\link{abpN4}} and
-\code{\link{abpBrainExtraction}} for \code{nifti} images with additional checks
+This function wraps \code{\link[ANTsR]{abpN4}} and
+\code{\link[ANTsR]{abpBrainExtraction}} for \code{nifti} images with additional checks
 }

@@ -15,7 +15,7 @@
 #' @param outfiles Output filenames for  \code{template.structs} in 
 #' \code{infile} space
 #' @param interpolator interpolation done for 
-#' \code{\link{antsApplyTransforms}}, can be different than original MALF
+#' \code{\link[ANTsR]{antsApplyTransforms}}, can be different than original MALF
 #' @param verbose Print diagnostic output
 #' @param inverted Should the MALF be inverted (inverse transforms are used
 #' instead of forward)

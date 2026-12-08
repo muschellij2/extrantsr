@@ -1,8 +1,8 @@
 
 #' @title Reorder Voxel Neighborhood
-#' @description The output from \code{\link{getNeighborhoodInMask}} gets reordered
+#' @description The output from \code{\link[ANTsR]{getNeighborhoodInMask}} gets reordered
 #' to match that which R uses for array to indices.
-#' @param indices Indices from \code{\link{getNeighborhoodInMask}}
+#' @param indices Indices from \code{\link[ANTsR]{getNeighborhoodInMask}}
 #' @param img.dim Image dimension from which neighborhood was taken
 #'
 #' @return List of new indices, the ordering, and a binary array which has a 

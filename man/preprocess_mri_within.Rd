@@ -36,19 +36,19 @@ Will register to the first scan}
 
 \item{reorient}{(logical) If retimg, should file be reoriented
 when read in?
-Passed to \code{\link{readnii}}.}
+Passed to \code{\link[neurobase]{readnii}}.}
 
 \item{typeofTransform}{type of transformed used, passed to
-\code{\link{antsRegistration}}}
+\code{\link[ANTsR]{antsRegistration}}}
 
 \item{interpolator}{Interpolation to be performed, passed to
-\code{\link{antsRegistration}}}
+\code{\link[ANTsR]{antsRegistration}}}
 
 \item{skull_strip}{do Skull stripping with FSL BET}
 
-\item{bet.opts}{Options to pass to \code{\link{fslbet}}}
+\item{bet.opts}{Options to pass to \code{\link[fslr]{fslbet}}}
 
-\item{betcmd}{Command to pass to \code{\link{fslbet}}}
+\item{betcmd}{Command to pass to \code{\link[fslr]{fslbet}}}
 
 \item{maskfile}{Filename (or nifti object) of mask for image to be
 registered to}

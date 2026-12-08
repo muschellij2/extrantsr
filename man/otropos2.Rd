@@ -25,5 +25,5 @@ Runs \code{\link{otropos}} but has different argument
 names to be more consistent with \code{extrantsr}
 }
 \seealso{
-\code{\link{otropos}}, \code{\link{atropos}}
+\code{\link{otropos}}, \code{\link[ANTsR]{atropos}}
 }

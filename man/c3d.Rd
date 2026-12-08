@@ -11,14 +11,14 @@ c3d(infile, outfile, ...)
 
 \item{outfile}{output filename with extension}
 
-\item{...}{arguments to be passed to \code{\link{antsImageRead}}}
+\item{...}{arguments to be passed to \code{\link[ANTsR]{antsImageRead}}}
 }
 \value{
-Output from \code{\link{antsImageWrite}}
+Output from \code{\link[ANTsR]{antsImageWrite}}
 }
 \description{
-Simple wrapper for \code{\link{antsImageRead}} and 
-\code{\link{antsImageWrite}} for conversion of image file types. 
+Simple wrapper for \code{\link[ANTsR]{antsImageRead}} and 
+\code{\link[ANTsR]{antsImageWrite}} for conversion of image file types. 
 For example, NRRD files with nhdr/raw file formats can be converted to
 \code{.nii.gz}.
 }

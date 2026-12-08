@@ -55,7 +55,7 @@ an object of class nifti, or antsImage}
 
 \item{parameters}{parameters
 to pass as \code{resampleParams} in
-\code{\link{resampleImage}}}
+\code{\link[ANTsR]{resampleImage}}}
 
 \item{parameter_type}{Are the parameters in units of 
 voxels or millimeters (mm)}
@@ -66,12 +66,12 @@ done}
 \item{...}{not currently used}
 }
 \value{
-An \code{antsImage} or \code{\link{nifti}} depending on
+An \code{antsImage} or \code{\link[oro.nifti]{nifti}} depending on
 input
 }
 \description{
 Resamples an \code{antsImage} or 
-\code{\link{nifti}}
+\code{\link[oro.nifti]{nifti}}
 object
 }
 \examples{

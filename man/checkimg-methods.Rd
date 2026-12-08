@@ -13,7 +13,7 @@
 
 \item{allow_array}{allow arrays to be passed in}
 
-\item{...}{options passed to \code{\link{tempimg}}}
+\item{...}{options passed to \code{\link[neurobase]{tempimg}}}
 }
 \description{
 Ensures the output to be a character filename (or vector) from an input

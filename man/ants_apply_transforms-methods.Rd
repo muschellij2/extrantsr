@@ -18,7 +18,14 @@ ants_apply_transforms(fixed, moving, transformlist, ...)
 
 \S4method{ants_apply_transforms}{ANY,character}(fixed, moving, transformlist, ret_ants = FALSE, ...)
 
-\S4method{ants_apply_transforms}{ANY,ANY}(fixed, moving, transformlist, ret_ants = FALSE, ...)
+\S4method{ants_apply_transforms}{ANY,ANY}(
+  fixed,
+  moving,
+  transformlist,
+  ret_ants = FALSE,
+  whichtoinvert = NA,
+  ...
+)
 }
 \arguments{
 \item{fixed}{image defining domain into which the moving image is transformed.}
@@ -27,32 +34,43 @@ ants_apply_transforms(fixed, moving, transformlist, ...)
 
 \item{transformlist}{a single transform chain: a character vector of
 transform filenames (e.g. \code{$fwdtransforms} from
-\code{\link{antsRegistration}}), an \code{antsrTransform}, a
+\code{\link[ANTsR]{antsRegistration}}), an \code{antsrTransform}, a
 displacement-field \code{antsImage} or \code{nifti}, or a list mixing
 these (including the output of \code{\link{read_transformlist}}).
 Objects are written to temporary files (linear transforms as \code{.mat},
 other \code{antsrTransform}s as \code{.h5}, fields as \code{.nii.gz}),
-so the default \code{whichtoinvert} of \code{\link{antsApplyTransforms}}
-treats them as the equivalent files.  The same chain is applied to every
+so the default \code{whichtoinvert} treats them as the equivalent files.  The same chain is applied to every
 image in \code{moving}; see \code{\link{apply_multi_reg}} for one chain
 per image.  A list such as the output of \code{fitTransformToPairedPoints},
 which holds forward and inverse transforms together, is an error: select
 the transform to apply.}
 
-\item{...}{Arguments to be passed to \code{\link{antsApplyTransforms}}.}
+\item{...}{Arguments to be passed to \code{\link[ANTsR]{antsApplyTransforms}}.}
 
 \item{ret_ants}{if \code{TRUE}, the returned object is an \code{antsImage},
 as opposed to a \code{nifti}}
+
+\item{whichtoinvert}{logical vector, one per transform in
+\code{transformlist}: \code{TRUE} inverts that (linear) transform.  The
+default, \code{NA}, inverts only the affine of an
+(affine \code{.mat}, displacement field) pair, i.e. the
+\code{$invtransforms} of a deformable \code{\link[ANTsR]{antsRegistration}};
+everything else, including an affine followed by a composite
+(\code{.h5}) or another affine (\code{.mat}/\code{.txt}), is applied
+forward.  This is the default of ANTsR after ANTsX/ANTsR#483; extrantsr
+uses it with any ANTsR version.  After a linear-only registration the
+\code{$invtransforms} is a single \code{.mat}, which this default does
+not invert: pass \code{whichtoinvert = TRUE}.}
 }
 \value{
 Either \code{nifti} object or list of nifti objects
 }
 \description{
-Wraps \code{\link{antsApplyTransforms}} but allows for 
-\code{\link{nifti}} objects from the \code{oro.nifti} package
+Wraps \code{\link[ANTsR]{antsApplyTransforms}} but allows for 
+\code{\link[oro.nifti]{nifti}} objects from the \code{oro.nifti} package
 }
 \seealso{
-\code{\link{antsApplyTransforms}}
+\code{\link[ANTsR]{antsApplyTransforms}}
 }
 \author{
 John Muschelli \email{muschellij2@gmail.com}

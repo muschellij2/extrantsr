@@ -1,7 +1,7 @@
 #' @title Image Mask Filler
-#' @description Fills in a binary image using \code{\link{iMath}}, 
+#' @description Fills in a binary image using \code{\link[ANTsR]{iMath}}, 
 #' using dilation erosion but with zero padding built in.
-#' @param img Object of class \code{\link{nifti}} or \code{antsImage}
+#' @param img Object of class \code{\link[oro.nifti]{nifti}} or \code{antsImage}
 #' @param fill_size Size of fill (in voxels)
 #' @param verbose Output diagnostic values
 #' @param dilate should the image be dilated.  This and \code{erode} 

@@ -2,11 +2,11 @@
 #'
 #' @description Images are converted \code{nifti} objects
 #' (from the oro.nifti package), an operation is performed using 
-#' \code{\link{antsImageMutualInformation}}
+#' \code{\link[ANTsR]{antsImageMutualInformation}}
 #' @param image1 Object of class \code{nifti} or character filename
 #' @param image2 Object of class \code{nifti} or character filename
 #' @param ... Additional arguments passed to 
-#' \code{\link{antsImageMutualInformation}}
+#' \code{\link[ANTsR]{antsImageMutualInformation}}
 #' @export
 #' @examples
 #' library(ANTsR)

@@ -12,7 +12,7 @@ get_mask(img, ...)
 \arguments{
 \item{img}{Object of class nifti or character filename}
 
-\item{...}{arguments to \code{\link{getMask}}}
+\item{...}{arguments to \code{\link[ANTsR]{getMask}}}
 }
 \value{
 Object of class \code{nifti}

@@ -1,8 +1,8 @@
 #' @title Label Connected Components
 #' @description Label a binary image with connected components
-#' @param img Object of class \code{\link{nifti}} or array
+#' @param img Object of class \code{\link[oro.nifti]{nifti}} or array
 #' @param k Minimum number of voxels for a cluster/component.
-#' @return Object of class \code{\link{nifti}}
+#' @return Object of class \code{\link[oro.nifti]{nifti}}
 #' @export 
 label_mask = function(img, k = 1){
   bin_mask = as(img > 0, "array")

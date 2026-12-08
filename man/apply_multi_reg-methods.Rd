@@ -34,17 +34,17 @@ list mixing these.}
 \item{fixed}{fixed image defining domain into which the infiles image 
 is transformed}
 
-\item{...}{Arguments passed to \code{\link{antsApplyTransforms}}}
+\item{...}{Arguments passed to \code{\link[ANTsR]{antsApplyTransforms}}}
 }
 \value{
-Object of class \code{\link{nifti}}
+Object of class \code{\link[oro.nifti]{nifti}}
 }
 \description{
 Simple check to see if input is character, list, \code{nifti},
 or class \code{antsImage}
 }
 \seealso{
-\code{\link{antsApplyTransforms}}
+\code{\link[ANTsR]{antsApplyTransforms}}
 }
 \author{
 John Muschelli \email{muschellij2@gmail.com}

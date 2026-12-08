@@ -64,7 +64,8 @@ diff_self <- function(img,
   flipped.reg <- antsApplyTransforms(
     fixed = original.img,
     moving = rotate.img,
-    transformlist = mytx$fwdtransforms)
+    transformlist = mytx$fwdtransforms,
+    whichtoinvert = .reg_whichtoinvert(mytx$fwdtransforms))
   
   img.return <- original.img - flipped.reg
   if (swapdim) {

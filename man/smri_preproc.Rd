@@ -20,7 +20,7 @@ smri_preproc(
 \item{files}{filenames (or nifti objects) of images to be processed.
 Will register to the first scan}
 
-\item{window}{Should \code{\link{robust_window}} before running?}
+\item{window}{Should \code{\link[neurobase]{robust_window}} before running?}
 
 \item{outfiles}{(character) name of output files, with extension}
 

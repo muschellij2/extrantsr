@@ -7,7 +7,7 @@
 #' @aliases checkimg,antsImage-method
 #' @param file character or \code{antsImage} object
 #' @param allow_array allow arrays to be passed in
-#' @param ... options passed to \code{\link{tempimg}} 
+#' @param ... options passed to \code{\link[neurobase]{tempimg}} 
 #' @export
 #' @importFrom neurobase checkimg
 setMethod(f = "checkimg", signature(file = "antsImage"), 

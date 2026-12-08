@@ -7,7 +7,7 @@
 zero_pad(img, ...)
 }
 \arguments{
-\item{img}{Array, class \code{\link{nifti}}, or 
+\item{img}{Array, class \code{\link[oro.nifti]{nifti}}, or 
 \code{antsImage}}
 
 \item{...}{Options to \code{\link[neurobase]{zero_pad}}}

@@ -1,6 +1,6 @@
 #' @title Center of Gravity for Multiple Components/Areas
 #' @description Find center of gravity for each compoent of an image
-#' @param img Object of class \code{\link{nifti}} or array
+#' @param img Object of class \code{\link[oro.nifti]{nifti}} or array
 #' @param k Minimum number of voxels for a cluster/component.  
 #' See \code{\link{ants_bwlabel}}
 #' @return Matrix of 3 columns of dimension indices.

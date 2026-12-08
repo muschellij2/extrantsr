@@ -7,10 +7,11 @@
 #' template and vice versa
 #' @param mean.img Mean image to be subtracted
 #' @param sd.img SD image to be divded
-#' @param outfile Output filename.  Will use \code{\link{writenii}} to write
-#' @param typeofTransform Transform for registration.  See \code{\link{antsRegistration}}
-#' @param interpolator Interpolator to use, See \code{\link{antsRegistration}}
-#' @param robust Should See \code{\link{robust_window}} be used on the image
+#' @param outfile Output filename.  Will use \code{\link[neurobase]{writenii}} to write
+#' @param typeofTransform Transform for registration.  See \code{\link[ANTsR]{antsRegistration}}
+#' @param interpolator Interpolator to use, See \code{\link[ANTsR]{antsRegistration}}
+#' @param robust Should \code{\link[neurobase]{robust_window}} be applied
+#' to the z-scored image (in native or template space)
 #' @param native Should a native-space image (default) or template-space image
 #' be returned
 #' @param probs quantiles to constrain the image these define the window sent 
@@ -57,7 +58,9 @@ zscore_template <- function(img,
   z.img = niftiarr(ss.res, (ss.res - mean.img) / sd.img)
   z.img[ !is.finite(z.img)] = NA
   if (!native){
-    z.img = robust_window(z.img)
+    if (robust) {
+      z.img = robust_window(z.img, probs = probs)
+    }
     if (!is.null(outfile)) {
       writenii(z.img, filename = outfile)
     }    
@@ -84,7 +87,8 @@ zscore_template <- function(img,
   znative = ants2oro(zout)
   rm(list = c("zout")); gc(); gc();
   if (robust) {
-    znative = robust_window(znative, ...)
+    # ... goes to ants_regwrite(), not here
+    znative = robust_window(znative, probs = probs)
   }
   
   if (!is.null(outfile)) {

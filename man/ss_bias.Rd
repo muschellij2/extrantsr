@@ -31,18 +31,18 @@ ss_bias(
 
 \item{bet.opts}{options for fslbet}
 
-\item{betcmd}{bet command to be used see \code{\link{fslbet}}}
+\item{betcmd}{bet command to be used see \code{\link[fslr]{fslbet}}}
 
 \item{correct}{should n3 correction be done stripping be done}
 
 \item{correction}{correction method used see \code{\link{bias_correct}}}
 
-\item{shrinkfactor}{correction method used see \code{\link{n3BiasFieldCorrection}}}
+\item{shrinkfactor}{correction method used see \code{\link[ANTsR]{n3BiasFieldCorrection}}}
 
 \item{retimg}{(logical) return image of class nifti}
 
 \item{reorient}{(logical) If retimg, should file be reoriented when read in?
-Passed to \code{\link{readnii}}.}
+Passed to \code{\link[neurobase]{readnii}}.}
 
 \item{verbose}{Diagnostic output}
 

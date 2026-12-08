@@ -1,6 +1,6 @@
 #' @title Wrapper for ANTs brain extraction
-#' @description This function wraps \code{\link{abpN4}} and
-#' \code{\link{abpBrainExtraction}} for \code{nifti} images with additional checks
+#' @description This function wraps \code{\link[ANTsR]{abpN4}} and
+#' \code{\link[ANTsR]{abpBrainExtraction}} for \code{nifti} images with additional checks
 #' 
 #'
 #' @param img Image for brain extraction, nifti, character or antsImage
@@ -8,7 +8,7 @@
 #' @param template.mask Template brain mask
 #' @param typeofTransform registration type: 'SyNabp' (better, slower), 
 #' 'SyN' (fast)
-#' @param correct Should \code{\link{abpN4}} be performed first?
+#' @param correct Should \code{\link[ANTsR]{abpN4}} be performed first?
 #' @param reproducible Sets the seed and 
 #' \code{Sys.setenv(ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS = 1)}.
 #'  See
@@ -19,7 +19,7 @@
 #' running to attempt a more reproducible result.   If \code{NULL}, will not set anything, 
 #' but \code{reproducible} must be \code{FALSE}.    
 #' 
-#' @param ... additional arguments passed to \code{\link{abpBrainExtraction}}
+#' @param ... additional arguments passed to \code{\link[ANTsR]{abpBrainExtraction}}
 #'
 #' @return A list of the brain image, brain mask, k-means segmentation,
 #' and transformations.

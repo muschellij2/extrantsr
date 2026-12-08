@@ -7,13 +7,13 @@
 #' @param outfile output filename with extension (e.g. \code{.nii.gz})
 #' @param skull_strip should skull stripping be done
 #' @param bet.opts options for fslbet
-#' @param betcmd bet command to be used see \code{\link{fslbet}}
+#' @param betcmd bet command to be used see \code{\link[fslr]{fslbet}}
 #' @param correct should n3 correction be done stripping be done
 #' @param correction correction method used see \code{\link{bias_correct}}
-#' @param shrinkfactor correction method used see \code{\link{n3BiasFieldCorrection}}
+#' @param shrinkfactor correction method used see \code{\link[ANTsR]{n3BiasFieldCorrection}}
 #' @param retimg (logical) return image of class nifti
 #' @param reorient (logical) If retimg, should file be reoriented when read in?
-#' Passed to \code{\link{readnii}}. 
+#' Passed to \code{\link[neurobase]{readnii}}. 
 #' @param verbose Diagnostic output
 #' @param ... passed to \code{\link{bias_correct}}
 #' @export
@@ -27,7 +27,7 @@ ss_bias <- function(filename, # filename to be processed
                     betcmd = "bet",                        
                     correct = TRUE, # should n3 correction be done stripping be done
                     correction = "N3", # correction method used, see \code{\link{bias_correct}}
-                    shrinkfactor= "4", # correction method used, see \code{\link{n3BiasFieldCorrection}}
+                    shrinkfactor= "4", # correction method used, see \code{\link[ANTsR]{n3BiasFieldCorrection}}
                     retimg = TRUE,
                     reorient = FALSE,
                     verbose = TRUE,
@@ -87,13 +87,13 @@ ss_bias <- function(filename, # filename to be processed
 #' @param outfile output filename with extension (e.g. \code{.nii.gz})s
 #' @param skull_strip should skull stripping be done
 #' @param bet.opts options for fslbet
-#' @param betcmd bet command to be used see \code{\link{fslbet}}
+#' @param betcmd bet command to be used see \code{\link[fslr]{fslbet}}
 #' @param correct should n3 correction be done stripping be done
 #' @param correction correction method used see \code{\link{bias_correct}}
-#' @param shrinkfactor correction method used see \code{\link{n3BiasFieldCorrection}}
+#' @param shrinkfactor correction method used see \code{\link[ANTsR]{n3BiasFieldCorrection}}
 #' @param retimg (logical) return image of class nifti
 #' @param reorient (logical) If retimg, should file be reoriented when read in?
-#' Passed to \code{\link{readnii}}.  
+#' Passed to \code{\link[neurobase]{readnii}}.  
 #' @param verbose Diagnostic output
 #' @param ... passed to \code{\link{bias_correct}}
 #' @export
@@ -107,7 +107,7 @@ bias_ss <- function(filename, # filename to be processed
                     betcmd = "bet",                        
                     correct = TRUE, # should n3 correction be done stripping be done
                     correction = "N3", # correction method used, see \code{\link{bias_correct}}
-                    shrinkfactor= "4", # correction method used, see \code{\link{n3BiasFieldCorrection}}
+                    shrinkfactor= "4", # correction method used, see \code{\link[ANTsR]{n3BiasFieldCorrection}}
                     retimg = TRUE,
                     reorient = FALSE,                    
                     verbose = TRUE,

@@ -17,5 +17,5 @@ ants_bwlabel(img, k = 1, binary = TRUE)
 \code{nifti} object
 }
 \description{
-Get Cluster of certain size from \code{\link{labelClusters}}
+Get Cluster of certain size from \code{\link[ANTsR]{labelClusters}}
 }
